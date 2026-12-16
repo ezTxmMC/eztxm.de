@@ -1,0 +1,61 @@
+Open a folder and Lumen recognises its build system and package manager from the files in it. The **project panel** (<kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>J</kbd>) then shows tasks, facts, dependencies, environment variables and server preferences.
+
+## What Lumen recognises
+
+| Language                          | Build systems and package managers                                                                                                                 |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C and C++                         | CMake (presets, Ninja, Makefiles, Ninja Multi-Config), Ninja, Meson with WrapDB, xmake with xrepo, Make, Bazel (Bzlmod), vcpkg (manifest), Conan 2 |
+| Java and Kotlin                   | Maven (with `mvnw`), Gradle in Kotlin and Groovy DSL (with `gradlew`, version catalogue, multi-module), Bazel                                      |
+| JavaScript and TypeScript         | npm, pnpm, Yarn, Bun (through `packageManager` or the lockfile), workspaces and frameworks, plus Deno (JSR and npm)                                |
+| Python                            | uv, Poetry, PDM, Hatch, Pipenv, conda, pip with `requirements.txt`                                                                                 |
+| Rust, Go, PHP, C#, Crystal, Novus | Cargo, Go modules, Composer, .NET and NuGet, Shards, `novusc deps`                                                                                 |
+| Containers                        | Dockerfile and Compose                                                                                                                             |
+
+Every kind brings its own tasks: install, build, run, test, update, outdated packages, lockfile, generate a wrapper. Package managers on their own, such as vcpkg or Conan, appear next to the build system, which stays the primary kind.
+
+## Build, run and test
+
+The three everyday actions have fixed keys, and custom or default tasks live in the project configuration.
+
+| Action | Shortcut                                       |
+| ------ | ---------------------------------------------- |
+| Build  | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>B</kbd>  |
+| Run    | <kbd>F5</kbd>                                  |
+| Test   | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F5</kbd> |
+
+Every task runs in the output panel or, from its hover button, in a terminal. Inside a task, `${env:NAME}` is replaced by the environment variable of that name, `VCPKG_ROOT` for instance.
+
+## Add a dependency
+
+Open _Project panel → Dependencies → +_, or run _Add dependency…_ from the command palette. A dialog asks for package, version and scope (`compile` or `test`, `devDependencies`, `[dev-dependencies]` and so on). If the project uses several package managers, you pick which one it belongs to.
+
+Where the package manager can do it itself, Lumen runs its command in the output panel: `npm install -D`, `pnpm add`, `yarn add`, `bun add`, `uv add`, `poetry add`, `cargo add`, `go get`, `composer require`, `dotnet add package`, `novusc deps add` and more. Where no such command exists, Lumen edits the build file and starts the install afterwards, for `pom.xml`, `build.gradle(.kts)`, `conanfile.txt`, `xmake.lua`, `MODULE.bazel`, `shard.yml` and `requirements.txt`.
+
+## Start a new project
+
+<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>N</kbd> opens the wizard with **30 templates**. Every language
+add-on brings at least one. Besides name and folder, each template asks for its own settings, and
+dependent fields fill themselves in until you touch them.
+
+| Add-on                     | Templates                                                                                                 |
+| -------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Java, Kotlin               | Maven or Gradle, application or library, Java 17, 21 or 25, JUnit 5, single files and `.main.kts` scripts |
+| C and C++                  | CMake, Meson, xmake, Make or Bazel, with vcpkg or Conan, and GoogleTest or Catch2                         |
+| TypeScript, JavaScript     | Node.js, library, Vite, Deno, browser without a build step                                                |
+| React, Vue, Angular, Astro | React 19, Vue 3 with router and Pinia, Angular 19 standalone, Astro 5                                     |
+| Python                     | uv, Poetry, PDM, Hatch or pip, with an optional CLI entry point                                           |
+| Rust, Go, PHP, C#, Crystal | Cargo, Go modules, Composer, .NET 8, 9 and 10                                                             |
+| Novus                      | `project.nv` with module path and version                                                                 |
+| Build tools                | container project, Markdown docs, shell scripts                                                           |
+
+The preview lists every file before anything is created. Afterwards Lumen can set up a Git repository and run the template's setup step (`npm install`, `uv sync`, `cmake --preset debug`, `cargo build`). Then the project is open and the main file is in the editor.
+
+## Multi-module builds
+
+Maven reactors and Gradle multi-project builds show up as a **module tree**. Lumen reads `<modules>` recursively and `include(…)` in `settings.gradle(.kts)`, including `projectDir` overrides. Every module brings its own tasks, and Maven scopes them with `-pl <module> -am`, Gradle with `:module:task`.
+
+Plugin tasks appear without running Gradle: `runClient`, `runServer` and `runData` of Minecraft mods (Fabric Loom, Architectury Loom, NeoForge, ForgeGradle, VanillaGradle), `bootRun`, `quarkusDev`, `shadowJar`, `runIde`, `jib` and more. The full list from `gradle tasks --all` loads once in the background when a Gradle project opens, and is cached.
+
+## Where Lumen keeps its files
+
+Lumen keeps its own files out of your projects. Project configuration, breakpoints and launch configurations live in `~/.lumen/projects/<folder name>-<hash>/`. Use _Open project configuration_ in the command palette to edit `project.json` like any other file.

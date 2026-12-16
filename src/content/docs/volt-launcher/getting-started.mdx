@@ -1,0 +1,69 @@
+Volt Launcher is a modern Minecraft launcher: multiple accounts, all common mod loaders, and content from Modrinth, CurseForge, Technic and FTB.
+
+<Callout type="note" title="Early releases">
+  Volt Launcher is at 0.x. The feature set is still being carried over from the old Java version, so
+  expect gaps.
+</Callout>
+
+## Install
+
+Download the build for your system from the [Volt Launcher page](/volt-launcher#download). It is published for Linux, Windows and macOS (Apple Silicon), and for most targets on x64 and ARM64.
+
+### Linux
+
+The AppImage runs anywhere. Make it executable and start it:
+
+```bash
+chmod +x VoltLauncher-*-linux-x86_64.AppImage
+./VoltLauncher-*-linux-x86_64.AppImage
+```
+
+Prefer your package manager? Install the `.deb`, the `.rpm` or the Flatpak:
+
+```bash
+sudo apt install ./VoltLauncher-*-linux-amd64.deb
+sudo dnf install ./VoltLauncher-*-linux-x86_64.rpm
+flatpak install --user ./VoltLauncher-*-linux-x86_64.flatpak
+```
+
+### Windows
+
+Run the installer (`.exe`), or the MSI. The ZIP runs from any folder without installing.
+
+### macOS
+
+Open the DMG and drag Volt Launcher to Applications. The builds are neither signed nor notarized, so on first launch right-click the app and choose **Open**.
+
+Every release publishes a `SHA256SUMS.txt`, so you can check what you downloaded.
+
+## How it is built
+
+The launcher consists of two parts that talk to each other over a local HTTP service.
+
+| Part       | Contents                                                                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `app/`     | Electron app with React, TypeScript, react-router, Tailwind and Iconify. It starts the backend as a subprocess.           |
+| `backend/` | Backend written in [Novus](/docs/novus/getting-started): profiles, mods, content, launch, accounts, game data and system. |
+| `bridge/`  | A Node service that holds the CurseForge API key.                                                                         |
+| `docs/`    | Architecture, API contract and the state of the feature set.                                                              |
+
+The interface never talks to the backend directly. It calls the Electron main process, which makes the request with a random per-session token, so the backend needs no CORS and the token never reaches the page.
+
+## Run it from source
+
+You need Node with pnpm, and the Novus compiler `novusc` on your `PATH` (see [Novus: getting started](/docs/novus/getting-started)).
+
+```bash
+# 1. Build the backend (creates backend/dist/volt-backend)
+cd backend && scripts/build.sh && scripts/smoke.sh && cd ..
+
+# 2. Start the app. It starts the backend itself.
+cd app && pnpm install && pnpm dev
+
+# Or: just the UI in the browser, with mock data and no backend
+cd app && pnpm dev:web
+```
+
+Tests for the individual modules are in `backend/tests/`. Some of them need network access, which is noted at the top of each script.
+
+Next: [packaging, CurseForge and Discord presence](/docs/volt-launcher/packaging).

@@ -1,0 +1,132 @@
+How to build pages: elements, CSS, per-element styling and scoped components.
+
+## Elements
+
+Every element is its own class in `de.eztxm.blatt.element`. Children go into the constructor and attributes use fluent setters:
+
+```java
+new Anchor(new Text("To Docs"))
+    .href("/docs")
+    .target("_blank")
+    .rel("noopener")
+```
+
+There are 94 of them, grouped like this:
+
+| Group     | Elements                                                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Structure | `Html`, `Head`, `Body`, `Main`, `Header`, `Footer`, `Nav`, `Section`, `Article`, `Aside`, `Div`, `Span`, `Template`, `Slot` and more |
+| Text      | `Heading`, `Paragraph`, `Anchor`, `Strong`, `Emphasis`, `Code`, `Preformatted`, `Quote`, `BlockQuote`, `Time` and more               |
+| Lists     | `UnorderedList`, `OrderedList`, `ListItem`, `DescriptionList` and friends                                                            |
+| Tables    | `Table`, `TableHead`, `TableBody`, `TableRow`, `Cell`, `HeaderCell`, `Caption` and more                                              |
+| Forms     | `Form`, `Label`, `Input`, `TextArea`, `Select`, `Option`, `Button`, `FieldSet`, `Dialog` and more                                    |
+| Media     | `Image`, `Picture`, `Video`, `Audio`, `Canvas`, `IFrame`, `Figure` and more                                                          |
+
+Void elements (`Image`, `Input`, `Link`, `Meta`, `Source`, `Track`, `Column`, `Embed`, `LineBreak`, `HorizontalRule`, `WordBreak`) render without a closing tag.
+
+Every element has `id`, `cssClass`, `style`, `on`, `attr`, `title`, `role`, `data`, `aria`, `tabIndex`, `hidden` and `onClick`. Self-types keep method chains on the concrete type:
+
+```java
+new Button(new Text("Submit")).cssClass("primary").type("submit").disabled()
+```
+
+For anything without a dedicated method, use `attr(name, value)`.
+
+## CSS in Java
+
+`Style` collects declarations and `StyleSheet` collects rules:
+
+```java
+new StyleSheet()
+    .variables(new Style()
+        .variable("accent", Css.hex("4f46e5")))
+    .rule("body", new Style()
+        .display("grid")
+        .placeItems("center")
+        .minHeight(Css.vh(100)))
+    .rule(new Rule(".action", new Style()
+            .padding(Css.rem(0.75), Css.rem(1.5))
+            .backgroundColor(Css.var("accent")))
+        .on(":hover", new Style()
+            .backgroundColor(Css.hex("4338ca"))))
+    .media(MediaRule.maxWidth(Css.px(480))
+        .rule(".action", new Style()
+            .width(Css.percent(100))));
+```
+
+- **Nesting** works like SCSS: `&` is the parent selector, and anything else becomes a descendant.
+- **Values** come from `Css`: `px`, `rem`, `em`, `percent`, `vh`, `vw`, `fr`, `hex`, `rgb`, `hsl`, `var`, `calc`, `clamp`, `min`, `max`, `repeat`, `url` and more.
+- **Animations** use `Keyframes`. **Presets** such as `Baseline.reset()` give you a modern CSS reset that includes `prefers-reduced-motion`.
+
+Stylesheets apply globally (`Router.style`), per route (`RouteEntry.style`), per page (`Page.styles()`) or per document (`HeadConfig.style`).
+
+## Per-element styling
+
+Inline styles cannot target `:hover`, which is why `on(...)` exists:
+
+```java
+new Anchor(new Text("More"))
+    .style(new Style().color("inherit"))
+    .on(":hover", new Style().textDecoration("underline"))
+    .on("::after", new Style().content(Css.quoted(" *")))
+```
+
+While rendering, the element gets a generated class name and the rule moves into the document stylesheet. **Identical styles share classes**: ten buttons with the same inline pseudo-styles produce exactly one CSS rule.
+
+```html
+<a href="#" style="color:inherit;" class="b-1">More</a>
+```
+
+## Components with scoped styles
+
+`@Component` and `Widget` bundle markup and CSS into one reusable unit:
+
+```java
+@Component("card")
+public final class CardWidget extends Widget {
+
+    private final String title;
+
+    public CardWidget(String title) {
+        this.title = title;
+    }
+
+    @Override
+    protected Element root() {
+        return new Div(new Heading(2, new Text(title)).cssClass("title"));
+    }
+
+    @Override
+    protected StyleSheet styles() {
+        return new StyleSheet()
+            .rule(new Rule("&", new Style().padding(Css.rem(1.25)))
+                .on(":hover", new Style().transform("translateY(-2px)")))
+            .rule(".title", new Style().color(Css.var("accent")));
+    }
+}
+```
+
+You use it like any element: `new CardWidget("Title")`. Its CSS is pushed to the `<head>` automatically and rendered **once**, however many instances exist.
+
+Every element in the component tree gets a scope attribute and every selector a matching suffix:
+
+```css
+[data-card-1b64drv] {
+  padding: 1.25rem;
+}
+[data-card-1b64drv]:hover {
+  transform: translateY(-2px);
+}
+.title[data-card-1b64drv] {
+  color: var(--accent);
+}
+```
+
+| Selector                 | Meaning                                                              |
+| ------------------------ | -------------------------------------------------------------------- |
+| `&`                      | the component root itself                                            |
+| `.title`                 | only `.title` inside this component                                  |
+| a nested component       | its own scope, so `.title` in a child is unaffected                  |
+| a child component's root | inherits the parent's scope attribute, so outer layout can target it |
+
+`@Component(scoped = false)` turns scoping off, which suits theme or reset styles. See [routing and the server](/docs/blatt/routing).

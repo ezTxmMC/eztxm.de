@@ -1,0 +1,53 @@
+**All models. One table.** Quorum is a desktop app for Claude Code, GPT Codex, Antigravity (Gemini), OpenCode, Ollama, llama.cpp and OpenAI-compatible APIs, with a multi-agent mode. The name is the idea: a quorum is the minimum number of votes a group needs to decide, and your models work together, check each other and hand back one shared result.
+
+<Callout type="warning" title="Pre-release">
+  Quorum is at 1.0.0 development builds. Expect rough edges, and file issues on GitHub when you find
+  them.
+</Callout>
+
+## Install
+
+Download a build from the [Quorum page](/quorum#download). Today that means Linux (x64), as a `.deb` or an AppImage.
+
+```bash
+sudo apt install ./Quorum-*-linux-amd64.deb
+
+# or
+chmod +x Quorum-*-linux-x86_64.AppImage
+./Quorum-*-linux-x86_64.AppImage
+```
+
+Each release publishes a `SHA256SUMS.txt`. Check your download against it:
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+## Connect your models
+
+Quorum runs the provider CLIs headlessly and uses **your existing logins**, so sign in to the ones you want first:
+
+| Provider                  | How Quorum talks to it                                    |
+| ------------------------- | --------------------------------------------------------- |
+| Claude Code               | the `claude` CLI                                          |
+| GPT Codex                 | the `codex` CLI                                           |
+| Antigravity (Gemini)      | the `agy` CLI                                             |
+| OpenCode                  | the `opencode` CLI                                        |
+| Ollama, llama.cpp         | local models                                              |
+| Any OpenAI-compatible API | base URL, optional API key and model IDs, set in Settings |
+
+## Build from source
+
+Quorum is built with Electron, TypeScript, React, react-router and Tailwind CSS 4. Desktop chats run through a Rust host, so you also need a stable Rust and Cargo toolchain.
+
+```bash
+npm install
+node node_modules/electron/install.js   # only if the Electron binary is missing
+npm run dev                             # development
+npm run build && npm run start          # build and run the production app
+npm run update:linux -- --build         # build, replace, install and launch the Linux AppImage
+```
+
+Branding and icons are described in `branding/README.md`. Regenerate the icons with `npm run icons`. Packages for other systems come from `npm run dist:win` and `npm run dist:mac`.
+
+Next: [use Quorum from the command line](/docs/quorum/cli).

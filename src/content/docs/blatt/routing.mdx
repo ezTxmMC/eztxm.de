@@ -1,0 +1,85 @@
+Routes, the server and how a document is put together.
+
+## Routing and the server
+
+```java
+Router router = new Router()
+    .staticFiles(Paths.get("public"))   // static files
+    .style(Baseline.reset())            // global CSS
+    .script("/app.js");                 // global JS
+
+new RouteScanner("de.example.app").scan(router);   // scan @Route annotations
+
+router.register("/health", () -> new Div(new Text("ok")))   // manual registration
+    .stylesheet("/extra.css");                             // route-specific stylesheet
+```
+
+`HeadConfig` sets the defaults for the document `<head>`: `title`, `lang`, `script`, `stylesheet` and `style`. They merge in this order: base, global, page, route.
+
+```java
+new BlattServer(router, new HeadConfig().title("App").lang("de"), 7171).start();
+```
+
+## HTTP methods
+
+Every route has an HTTP method. `@Route` uses `GET` unless you set `method`, and `Router` has one method per verb. The same path can be registered once per method:
+
+```java
+@Route(value = "/items", method = HttpMethod.POST)
+public final class CreateItem implements Endpoint {
+
+    @Override
+    public void handle(Context ctx) {
+        ctx.status(201).result("created " + ctx.formParam("name"));
+    }
+}
+```
+
+```java
+router.get("/items/{id}", page);           // Page: renders an HTML document
+router.post("/items", endpoint);           // Endpoint: raw Javalin Context
+router.put("/items/{id}", endpoint);
+router.patch("/items/{id}", endpoint);
+router.delete("/items/{id}", endpoint);
+```
+
+- A **`Page`** renders an HTML document and gets the head merging above. It works for any method, for example to render the result of a form post.
+- An **`Endpoint`** writes the response itself: redirects, JSON, status codes. Its `script`, `stylesheet` and `style` settings are ignored.
+- A path segment written as `{name}` matches exactly one non-empty segment. `/items/{id}` matches `/items/42`, not `/items/` or `/items/42/x`.
+- If a path is registered twice for the same method, the first registration wins.
+
+## How rendering works
+
+The body renders **first**, which lets the `<head>` know exactly which components were created. The document therefore contains only the CSS it needs.
+
+1. `Page.root` builds the component tree.
+2. The body renders, and a `StyleCollector` gathers component and element styles.
+3. The head is written, including the style block.
+4. The finished HTML string comes out.
+
+## Experimental: Tailwind CSS
+
+Blatt can load Tailwind CSS v4 through Tailwind's official browser build. Classes compile in the browser at runtime, so treat it as a development aid, not a production setup.
+
+```java
+Router router = new Router()
+    .tailwind("""
+        @theme { --color-brand: #4338ca; }
+        """);                                         // every page, with a custom theme
+
+router.register("/about", page).tailwind();           // one page only
+```
+
+## Limitations
+
+- **Alpha status.** The API may change between versions.
+- **Server-side only.** Blatt renders HTML. Client interaction relies on `onClick` or your own JavaScript.
+- **`raw(...)` is unescaped.** `HtmlWriter.raw` and `StyleSheet.raw` output strings as they are, so never pass untrusted input to them. Everything else is escaped.
+- **Selector scoping targets descendants.** In `.a .b`, only `.b` is scoped, and the ancestor `.a` may exist outside the component scope.
+
+## Build and test
+
+```bash
+mvn test        # run the test suite
+mvn package     # JAR into target/
+```

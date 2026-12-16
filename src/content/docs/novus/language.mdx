@@ -1,0 +1,96 @@
+A short tour of the language. The `test/syntax.nv` showcase and the golden tests in the repository cover everything below, and more.
+
+## What is in the language
+
+Packages (folders) and imports, methods with overloading by arity and parameter type, `var` with inference and typed declarations (`integer x = 2.9` truncates), all the usual control flow, arrays, maps, strings with `${}` interpolation, classes with fields and constructors, object literals (`Person{name="Tom"}`), `based` inheritance with polymorphism, interfaces, abstract classes, enums with constructors, annotations, top-level constants, concurrency (`thread`, `virtual`, `async`, `await`, `sync`) and the standard modules `os`, `path`, `json` and `http`.
+
+Values are dynamically typed at run time. Integers are 64 bit and wrap around on overflow. Arrays, maps and objects are passed by reference. Maps are hash indexed but always iterate in key order.
+
+## Packages and imports
+
+A folder is a package. The project root holds the main package, and every folder below it is a package whose files declare its name:
+
+```nv
+package main
+
+import geo              // every .nv/.nvh file in geo/ (package geo)
+import geo/shapes       // the nested package geo/shapes/ (package shapes)
+import @geo/circle      // only geo/circle.nv - no extension
+import @helpers         // helpers.nv of the root folder
+import json             // no such folder: the standard module
+```
+
+There are no relative file imports. What a package declares is used unqualified (`area(c)`) as long as only one package has the name. When two do, the call names the package: `geo.describe()`.
+
+## Evaluation order
+
+Operands are evaluated **left to right**, whatever C compiler builds the program. gcc evaluates the arguments of a C call right to left and clang left to right, and the generated code leaves it to neither.
+
+- `a() + b()` and every other binary operator: `a()` before `b()`.
+- Calls: the arguments in order, and for `x.m(a(), b())` the receiver first.
+- Array, map and object literals: element by element.
+- `&&` and `||` evaluate the right operand only when the left one asks for it.
+
+## Cascades
+
+`receiver..section..section` runs every section on the receiver, and the whole expression is the receiver itself, as in Dart:
+
+```nv
+var page = Page{title="Home"}
+    ..addSection("intro")        // a method call: its result is dropped
+    ..addSection("usage")
+    ..footer = "(c) 2026"         // a member assignment
+    ..tags["draft"] = true        // an element of a member
+
+var names = []..append("Ada")..append("Grace")    // names is the array
+```
+
+## C blocks
+
+`c { ... }` is raw C inside Novus, for a system call, a library or a hot loop that the language does not offer. The text up to the matching brace is copied into the generated C unchanged.
+
+```nv
+c {
+    #include <unistd.h>
+    static long long pid(void) {
+        return (long long)getpid();
+    }
+}
+
+method processId(): integer {
+    c { return nv_int(pid()); }
+}
+
+method bump(integer by) {
+    var total = 0
+    c {
+        $total = nv_int(nv_ival($total) + nv_ival($by));
+    }
+    println total
+}
+```
+
+`$name` is the value of a variable, parameter, field or global of the program, written exactly like Novus reads it, so you can assign to it. `$$` is a dollar sign.
+
+<Callout type="warning">
+  Novus does not check the C. A program with C blocks is exactly as safe as the C in it.
+</Callout>
+
+## Project values
+
+`import project` gives a program the settings of the `project.nv` it was built from, fixed at compile time:
+
+```nv
+import project
+
+method main {
+    println project.name() + " " + project.version()    // "github.com/user/app 0.1.0"
+    for (dep in project.requires()) {
+        println dep["module"] + " " + dep["version"]
+    }
+}
+```
+
+## Keep reading
+
+The repository README goes deeper into typed code and benchmarks, concurrency, web components (`.nvh`), the standard library and the compiler architecture. [Read it on GitHub](https://github.com/ezTxmMC/novus#readme).

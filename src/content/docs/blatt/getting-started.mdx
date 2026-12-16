@@ -1,0 +1,125 @@
+**HTML and CSS in pure Java.** No template engine, no `.html`, no `.css`. Pages are typed Java objects that render themselves, so the compiler knows your tags, your attributes and your styles.
+
+```java
+@Route("/")
+public final class HomeRoute implements Page {
+
+    @Override
+    public Component root() {
+        return new Main(
+            new Heading(1, new Text("Hello Blatt")),
+            new Button(new Text("Click me"))
+                .style(new Style().padding(Css.rem(0.75), Css.rem(1.5)))
+                .on(":hover", new Style().backgroundColor(Css.hex("4338ca")))
+                .onClick("alert('Hello')")
+        );
+    }
+}
+```
+
+<Callout type="warning" title="Alpha">
+  Blatt is in alpha, so the API may change between versions.
+</Callout>
+
+## Highlights
+
+|                     |                                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------------- |
+| 94 elements         | From `Div` to `Dialog`, with typed attributes such as `colSpan(int)`, `open()` and `forId(…)` |
+| CSS DSL             | Stylesheets, media queries, keyframes and custom properties, all in Java                      |
+| Per-element styling | `.style(…)` inline, `.on(":hover", …)` as a real rule, deduplicated by content                |
+| Scoped components   | `@Component` encapsulates CSS per component, without naming conventions                       |
+| Automatic CSS       | Component styles land in `<head>` with no registration                                        |
+| Escaping everywhere | Text, attributes and CSS values are escaped before they leave the document                    |
+| No runtime magic    | No reflection rendering and no bytecode weaving, just objects and a `StringBuilder`           |
+
+## Install
+
+Blatt is hosted on GitHub Packages and needs **Java 17** or newer. Add the repository and the dependency to your `pom.xml`. Check the [releases](https://github.com/ezTxmMC/blatt/releases) for the newest version.
+
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/ezTxmMC/blatt</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>de.eztxm</groupId>
+        <artifactId>blatt</artifactId>
+        <version>1.0.0-alpha.10</version>
+    </dependency>
+</dependencies>
+```
+
+GitHub Packages requires authentication. Add this to `~/.m2/settings.xml`. The token only needs the `read:packages` scope.
+
+```xml
+<servers>
+    <server>
+        <id>github</id>
+        <username>YOUR_GITHUB_USERNAME</username>
+        <password>YOUR_PERSONAL_ACCESS_TOKEN</password>
+    </server>
+</servers>
+```
+
+## Quickstart
+
+**1. A route.** A class annotated with `@Route` that implements `Page` is a page:
+
+```java
+@Route("/")
+public final class CounterRoute implements Page {
+
+    @Override
+    public Component root() {
+        return new Main(
+            new Heading(1, new Text("Counter")),
+            new Paragraph(new Text("0")).id("count"),
+            new Button(new Text("Increment")).onClick("""
+                const count = document.getElementById('count');
+                count.textContent = ++count.textContent;
+                """)
+        ).cssClass("counter");
+    }
+
+    @Override
+    public StyleSheet styles() {
+        return new StyleSheet()
+            .rule(".counter", new Style()
+                .display("flex")
+                .flexDirection("column")
+                .gap(Css.rem(1)));
+    }
+}
+```
+
+**2. The server.** `RouteScanner` finds every `@Route` class in the package you give it:
+
+```java
+public final class App {
+
+    public static void main(String[] args) {
+        Router router = new Router()
+            .staticFiles(Paths.get("public"))
+            .style(Baseline.reset());
+
+        new RouteScanner("de.example.app").scan(router);
+
+        HeadConfig head = new HeadConfig().title("My App");
+
+        new BlattServer(router, head, 7171).start();
+    }
+}
+```
+
+Open `http://localhost:7171` and you are done. If you don't need a server, render a page directly:
+
+```java
+String html = new Document(page.root(), head).render();
+```
+
+Next: [elements, CSS and components](/docs/blatt/elements-and-css).

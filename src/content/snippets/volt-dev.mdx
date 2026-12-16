@@ -1,0 +1,10 @@
+```bash
+# build the backend (written in Novus), then run its smoke tests
+cd backend && scripts/build.sh && scripts/smoke.sh && cd ..
+
+# start the app: it launches the backend itself
+cd app && pnpm install && pnpm dev
+
+# or the UI alone in the browser, with mock data and no backend
+cd app && pnpm dev:web
+```

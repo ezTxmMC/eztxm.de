@@ -1,0 +1,39 @@
+The parts of Lumen you use all day: search, the terminal and the file tree.
+
+## Search everywhere
+
+Press <kbd>Shift</kbd> twice to open a search across the whole project, as in IntelliJ. <kbd>Tab</kbd> moves between the tabs, <kbd>Shift</kbd> <kbd>Tab</kbd> goes back.
+
+| Tab     | Contents                                                                      |
+| ------- | ----------------------------------------------------------------------------- |
+| All     | every area, with the best hits per area                                       |
+| Files   | fuzzy search over file names, or over the path with `/`; recent files first   |
+| Symbols | the outline of the active file and symbols from every running language server |
+| Actions | every command and setting, with its shortcut                                  |
+| Tasks   | build, test and package-manager tasks of the project                          |
+| Text    | full text across the project folder, from three characters on                 |
+
+With nothing typed, the search shows recently opened files. Type `File.ts:42`, or `:42:7`, to jump straight to a line and column. <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>N</kbd> opens the _Files_ tab and <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>A</kbd> the _Actions_ tab.
+
+## Terminal
+
+The panel has a **Terminal** tab with real shells through node-pty and xterm.js: colours, full-screen programs such as `vim`, `htop` or `less`, mouse selection and 10,000 lines of scrollback.
+
+- **Open it** with <kbd>Ctrl</kbd> <kbd>{'`'}</kbd> or <kbd>Alt</kbd> <kbd>F12</kbd>. The same key inside the terminal hides the panel while sessions keep running. <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>{'`'}</kbd> opens another terminal.
+- **Local shells** are found automatically (`/etc/shells` and the PATH; on Windows PowerShell, cmd, Git Bash and WSL) and started as login shells. `$SHELL` is the default, and you can pick any shell from the menu beside the plus button.
+- **The working folder** is the project root, with the project's environment variables, `TERM_PROGRAM=Lumen` and `COLORTERM=truecolor`.
+- **Several sessions** appear as tabs. A double click renames one.
+- **Copy and paste** with <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>C</kbd> and <kbd>V</kbd>. Inside the terminal the other keys belong to the shell, so <kbd>Ctrl</kbd> <kbd>C</kbd> and <kbd>Ctrl</kbd> <kbd>W</kbd> never close editor tabs.
+- **Links** open in the browser, and paths such as `src/main.ts:12:4` open in the editor.
+- **From the editor**, _Run selection in terminal_ sends the selected lines, or the current one.
+
+Lumen also recognises external terminals (Ghostty, kitty, WezTerm, Alacritty, Konsole, GNOME Terminal and more, plus Terminal and iTerm on macOS and Windows Terminal) and can open the project folder in them.
+
+## File tree
+
+- **New file or folder** from the toolbar, the context menu or the icons on a hovered folder. `folder/subfolder/file.ts` creates the missing folders too, and a trailing `/` makes a folder.
+- **Context menu:** rename (<kbd>F2</kbd>), delete (<kbd>Del</kbd>, to the wastebasket), copy path, reveal in the file manager. Renaming and deleting carry open tabs along.
+- **It refreshes itself.** Changes from the terminal, build tools or another editor show up at once. On Linux, Lumen watches every relevant folder and leaves out `node_modules`, `target`, `build` and the like.
+- **Open files reload** when changed on disk, as long as the tab has no unsaved changes. Otherwise a notice offers _Load from disk_ or _Keep my version_, and deleted files can be restored.
+
+Dotfiles such as `.gitignore` or `.env` are visible.

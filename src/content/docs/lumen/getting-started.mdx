@@ -1,0 +1,77 @@
+Lumen is a lightweight, modern IDE with a flat design, a theme system with optional effects, project handling with templates and package managers for every language, and an add-on system that consists of a single object.
+
+## Install
+
+Grab the build for your system from the [Lumen download page](/lumen#download). Lumen is published for Linux (x64), Windows (x64 and ARM64) and macOS (Apple Silicon).
+
+### Linux
+
+The AppImage runs anywhere. Make it executable and start it:
+
+```bash
+chmod +x Lumen-*-linux-x86_64.AppImage
+./Lumen-*-linux-x86_64.AppImage
+```
+
+Prefer a package? Install the `.deb`:
+
+```bash
+sudo apt install ./lumen-ide_*_amd64.deb
+```
+
+Updates replace the AppImage with a file called `Lumen.AppImage` next to the running one. Keep it in a folder you can write to, so desktop entries and taskbar pins keep working.
+
+### Windows
+
+Run the `-setup.exe`. Prefer no installer? The ZIP runs from any folder.
+
+<Callout type="warning" title="The builds are unsigned">
+  Windows SmartScreen asks for confirmation the first time you start Lumen.
+</Callout>
+
+### macOS
+
+Unzip the download and move `Lumen.app` to Applications. The app is ad-hoc signed, so clear the quarantine flag once or Gatekeeper will call it damaged:
+
+```bash
+xattr -cr /Applications/Lumen.app
+```
+
+## First launch
+
+Lumen opens on the **project screen**:
+
+- recent projects, with a filter you can type into (use <kbd>↑</kbd> and <kbd>↓</kbd>, then <kbd>Enter</kbd>)
+- workspaces
+- **New project** and **Open folder**
+- folders that have gone missing, dimmed
+
+Switch on **Open last project on start** (on the screen, or under _Settings → General_) to skip the screen and reopen your last project instead.
+
+Next, read how Lumen understands your [projects and build tools](/docs/lumen/projects).
+
+## Build from source
+
+You need Node.js. On Linux, the native `node-pty` module is built for Electron during `npm install`.
+
+```bash
+npm install
+npm run dev      # development: Vite and Electron with hot reload
+npm run build    # type check and production build
+npm run dist     # installable package (electron-builder)
+npm run check    # types, tokenizers, templates and package managers, LSP against clangd
+```
+
+If the native module ever needs rebuilding by hand, run `npm run rebuild:native`.
+
+### Building packages
+
+| Command                                          | Result                                                                    |
+| ------------------------------------------------ | ------------------------------------------------------------------------- |
+| `npm run dist:linux`                             | AppImage (x64)                                                            |
+| `npm run dist:linux:arm64`                       | AppImage (arm64), only on an arm64 machine                                |
+| `npm run dist:win`                               | Windows 11 x64 and arm64: installer, ZIP, and one installer covering both |
+| `npm run dist:win:x64`, `npm run dist:win:arm64` | a single architecture                                                     |
+| `npm run dist:mac`                               | macOS arm64: DMG and ZIP                                                  |
+
+Windows packages can be built on Linux too, which needs `wine` for the program icons. macOS packages only come out of a Mac, or out of the `build.yml` workflow, which builds all five packages on a `v*` tag or on demand.

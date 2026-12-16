@@ -1,0 +1,44 @@
+Quorum is an app, a terminal UI and a one-shot command in one. They share the same chats.
+
+## Usage
+
+```bash
+quorum [folder]                # open Quorum with a new chat in the folder (a file opens its folder)
+quorum --tray                  # start hidden in the system tray (a minimized window if there is no tray)
+quorum --tui [folder]          # terminal UI, also works over SSH without a display
+quorum -p "prompt" [folder]    # one-shot answer on stdout; "-p -" reads the prompt from stdin
+```
+
+Add `--json` to a one-shot run to print events instead of plain text.
+
+## Options
+
+| Option                | What it does                                   |
+| --------------------- | ---------------------------------------------- |
+| `-P provider`         | choose the provider                            |
+| `-m model`            | choose the model                               |
+| `--permission mode`   | set the permission mode                        |
+| `-c`                  | in the TUI, continue the folder's last session |
+| `-r`                  | open in the existing window                    |
+| `-n`                  | open a new window                              |
+| `--help`, `--version` | print help or the version                      |
+
+Good to know:
+
+- A second `quorum <folder>` while Quorum is running opens the folder in the running instance.
+- `-p` runs **read-only** (plan mode) unless you pass `--permission`.
+
+## The terminal UI
+
+`quorum --tui` works without a display, so you can use it over SSH. It reads the app's chats (`-c`, `/chats`, `/resume`) and hands finished turns back through `<data dir>/inbox/`. The app merges them into its chat list, also at its next start.
+
+## Building the terminal modes
+
+The terminal modes are built by `npm run build:cli`, which writes `dist-cli/quorum.mjs`. It runs with Node, or with the Electron binary in `ELECTRON_RUN_AS_NODE` mode. In a checkout, `node bin/quorum.mjs …` (or `npm link`) works without packaging.
+
+## Environment
+
+| Variable                         | Purpose                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `QUORUM_API_KEY_<CONNECTION_ID>` | API key for an `api` provider in terminal mode, because the app's encrypted key store needs Electron |
+| `QUORUM_DATA_DIR`                | overrides the data folder                                                                            |

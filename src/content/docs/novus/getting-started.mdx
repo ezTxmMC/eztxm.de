@@ -1,0 +1,61 @@
+**Novus is a self-hosting programming language that compiles to portable C.** Write Novus, get a native executable, and ship it with no runtime to install on the target machine. You only need a C compiler to build it.
+
+```nv
+package main
+
+method main {
+    var names = ["Ada", "Grace"]
+    for (n in names) {
+        println "Hello, ${n}!"
+    }
+}
+```
+
+## Who it is for
+
+- **You want a scripting-language feel with native performance.** Novus is dynamically typed with no boilerplate, but the compiler proves a typed path where it can and generates plain `long long` and `double` arithmetic for it.
+- **You want one binary and no runtime to ship.** `novusc build` produces a single native executable. `novusc emit` produces a single portable C file that any C compiler on any platform can build.
+- **You want web UI without a JavaScript build pipeline.** `.nvh` files are server-rendered, live components: state stays on the server and only changed parts are patched into the page.
+- **You are curious how a self-hosting compiler works.** `novusc` is written in Novus and compiles itself to a byte-identical fixpoint. The whole pipeline, from lexer to parser to codegen to C, is readable Novus source.
+
+There is no other implementation of Novus. A checked-in C snapshot of the compiler bootstraps everything, so building it yourself needs only a C compiler (gcc, clang or `zig cc`).
+
+## Quick start
+
+On Linux or macOS, with any `cc`:
+
+```bash
+scripts/bootstrap.sh          # or: make
+build/novusc run examples/shapes/main.nv
+build/novusc build examples/wordcount/main.nv -o wc && ./wc README.md
+```
+
+On Windows, with gcc from MinGW-w64 or MSYS2 in your `PATH` (or `set NOVUS_CC=clang`):
+
+```bat
+scripts\bootstrap.cmd
+build\novusc.exe run examples\shapes\main.nv
+```
+
+The bootstrap takes a few seconds. It compiles `bootstrap/novusc.c` (stage 0), uses that to compile the current compiler sources (stage 1), and finally lets the result compile itself (stage 2, `build/novusc`).
+
+## Install a release
+
+Prebuilt binaries for Linux, macOS and Windows are attached to every tagged release. On Linux:
+
+```bash
+TARGET=x86_64-linux-gnu        # or aarch64-linux-gnu, x86_64-linux-musl
+BASE=https://github.com/ezTxmMC/novus/releases/latest/download
+curl -fLO $BASE/novusc-$TARGET && curl -fLO $BASE/novus-lsp-$TARGET
+chmod +x novusc-$TARGET novus-lsp-$TARGET
+sudo mv novusc-$TARGET /usr/bin/novusc && sudo mv novus-lsp-$TARGET /usr/bin/novus-lsp
+```
+
+You still need a C compiler to compile your programs. To cross compile all targets from one machine, install [zig](https://ziglang.org) and run `scripts/cross.sh` (output lands in `dist/`).
+
+<Callout type="tip" title="Editor support">
+  `novus-lsp` is the language server. [Lumen](/lumen) has Novus project templates and `novusc deps`
+  support built in.
+</Callout>
+
+Next: [the novusc command line](/docs/novus/novusc).

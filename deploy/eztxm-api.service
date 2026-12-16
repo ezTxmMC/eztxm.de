@@ -1,0 +1,27 @@
+# Runs the admin API. Install with:
+#   sudo cp deploy/eztxm-api.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now eztxm-api
+#
+# Adjust User and the paths to your setup. The .env next to the code holds the secrets.
+
+[Unit]
+Description=eztxm.de admin API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/eztxm.de
+ExecStart=/usr/bin/node --env-file=/var/www/eztxm.de/.env server/index.ts
+Restart=on-failure
+RestartSec=3
+
+# The API only needs to read the code and write its data folder.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/www/eztxm.de/data
+
+[Install]
+WantedBy=multi-user.target

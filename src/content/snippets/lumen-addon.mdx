@@ -1,0 +1,26 @@
+```ts
+import type { Addon } from '@/core/types'
+
+export const luaAddon: Addon = {
+  id: 'lang.lua',
+  name: 'Lua',
+  version: '1.0.0',
+  description: 'Lua 5.4 with a luajit runner.',
+  icon: 'Lu',
+  category: 'language',
+  languages: [
+    {
+      id: 'lua',
+      name: 'Lua',
+      extensions: ['.lua'],
+      color: '#2c2d72',
+      comments: { line: '--', block: ['--[[', ']]'] },
+      controls: ['if', 'then', 'else', 'elseif', 'for', 'while', 'do', 'return'],
+      keywords: ['local', 'function', 'end', 'and', 'or', 'not', 'in'],
+      constants: ['true', 'false', 'nil'],
+      builtins: ['print', 'pairs', 'ipairs', 'require', 'type', 'tostring'],
+      run: [{ label: 'Lua', command: 'lua', args: ['${file}'] }],
+    },
+  ],
+}
+```

@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-11-07T15:33:33.685Z",
+  "repos": {
+    "eztxmmc/novus": {
+      "share": 0.757,
+      "bytes": 3747913,
+      "dominant": true
+    },
+    "eztxmmc/nvh-markdown": {
+      "share": 0.989,
+      "bytes": 134492,
+      "dominant": true
+    },
+    "eztxmmc/nvh-tailwindcss": {
+      "share": 0.989,
+      "bytes": 38832,
+      "dominant": true
+    },
+    "eztxmmc/volt-launcher": {
+      "share": 0.454,
+      "bytes": 1069309,
+      "dominant": true
+    }
+  },
+  "checked": {
+    "eztxmmc/blatt": "2026-11-03T18:54:55Z",
+    "eztxmmc/dimensionspawn": "2026-04-15T01:44:22Z",
+    "eztxmmc/eztxm.de": "2026-07-13T15:11:13Z",
+    "eztxmmc/eztxmmc": "2026-10-19T11:51:59Z",
+    "eztxmmc/framestudio": "2026-10-24T11:59:43Z",
+    "eztxmmc/gitonyx-client": "2026-06-12T00:44:35Z",
+    "eztxmmc/luckprefix": "2026-05-25T11:26:56Z",
+    "eztxmmc/lumen-addons": "2026-10-07T11:54:54Z",
+    "eztxmmc/lumen-ide": "2026-10-18T20:50:14Z",
+    "eztxmmc/mediawatch": "2026-10-23T16:30:42Z",
+    "eztxmmc/novus": "2026-10-07T14:43:21Z",
+    "eztxmmc/nvh-markdown": "2026-10-07T07:47:12Z",
+    "eztxmmc/nvh-tailwindcss": "2026-10-07T07:49:15Z",
+    "eztxmmc/quorum": "2026-11-03T16:36:00Z",
+    "eztxmmc/soundpulse": "2026-10-23T22:37:00Z",
+    "eztxmmc/termex": "2026-10-06T06:29:56Z",
+    "eztxmmc/volt-launcher": "2026-11-03T21:40:43Z",
+    "eztxmmc/voxis": "2026-06-16T12:15:31Z",
+    "myronide/lumo": "2026-10-31T16:32:55Z",
+    "myronide/myronideos": "2026-10-25T20:17:01Z",
+    "myronide/desilium": "2026-10-30T19:27:48Z",
+    "myronide/hypr-hypr": "2026-10-31T17:27:39Z",
+    "myronide/pureline-style": "2026-11-03T21:28:29Z",
+    "myronide/pureline-style.eu": "2026-11-03T21:33:16Z",
+    "crayonsmp/.github": "2026-08-19T16:40:30Z",
+    "crayonsmp/eztxmmc-craftengine-pack": "2025-12-15T09:06:21Z",
+    "crayonsmp/slini-craftengine-pack": "2025-12-24T22:50:29Z",
+    "crayonsmp/neomutilities": "2026-05-16T19:53:47Z",
+    "crayonsmp/crayonutil": "2026-10-30T15:24:31Z",
+    "crayonsmp/crayondocs": "2026-08-09T13:46:47Z",
+    "crayonsmp/crayonworldgen": "2026-09-03T16:35:35Z",
+    "crayonsmp/theecho": "2026-11-07T11:01:10Z",
+    "byteunion/simplix": "2025-11-23T14:25:32Z"
+  }
+}

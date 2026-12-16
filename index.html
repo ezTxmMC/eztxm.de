@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set the theme before first paint so there is no flash of the wrong one.
+      try {
+        var stored = localStorage.getItem('theme')
+        var light = stored
+          ? stored === 'light'
+          : matchMedia('(prefers-color-scheme: light)').matches
+        document.documentElement.dataset.theme = light ? 'light' : 'dark'
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>ezTxmMC – Fullstack developer &amp; infrastructure engineer</title>
+    <meta
+      name="description"
+      content="Tom (ezTxmMC) builds desktop apps, developer tools and the servers they run on. Lumen, Quorum, Novus, Blatt, and more, with docs and downloads."
+    />
+    <meta name="author" content="ezTxmMC" />
+    <meta name="theme-color" content="#080d18" />
+    <link rel="canonical" href="https://eztxm.de/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ezTxmMC" />
+    <meta property="og:title" content="ezTxmMC – Fullstack developer & infrastructure engineer" />
+    <meta
+      property="og:description"
+      content="Desktop apps, developer tools and the servers they run on. Lumen, Quorum, Novus, Blatt, and more."
+    />
+    <meta property="og:image" content="https://eztxm.de/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

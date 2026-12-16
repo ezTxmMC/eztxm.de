@@ -1,0 +1,46 @@
+Lumen updates itself, and you stay in charge of it.
+
+## How it works
+
+Lumen checks `latest/latest.json` on the CDN 20 seconds after startup and every six hours after that. A newer version downloads in the background, Lumen verifies its checksum, and the update applies when you quit. You can also apply it straight away through _Settings → Updates → Restart_, or through the notice in the status bar.
+
+To turn it off, open _Settings → Updates_.
+
+## Applying an update
+
+Because the packages are unsigned, Lumen uses neither Squirrel nor electron-updater. It applies updates its own way on each system.
+
+| System  | How it applies                                                                                                                              |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linux   | writes the new AppImage as `Lumen.AppImage` next to the running one, so desktop entries and pins survive (needs write access to the folder) |
+| Windows | runs the NSIS installer silently                                                                                                            |
+| macOS   | unpacks the ZIP and swaps `Lumen.app` after quitting (not from a DMG, and not under translocation)                                          |
+
+Development mode, unpacked ZIPs and read-only locations get a download link instead of an automatic update.
+
+<Callout type="tip" title="Testing a different feed">
+  Set `LUMEN_UPDATE_URL` to point the updater at another feed. It is handy for testing a release
+  before you publish it.
+</Callout>
+
+## For maintainers: publishing a release
+
+The `publish:cdn` script looks through `release/`, including subfolders of downloaded CI artefacts, for the packages that match the version in `package.json`. It computes SHA-512 checksums and uploads everything over `sftp` in one session, so you are asked for a password at most once.
+
+```bash
+npm run publish:cdn -- --dry-run                 # show what would be uploaded
+npm run publish:cdn -- --notes "New: …"          # every package of this version
+npm run publish:cdn -- --only linux_amd64        # single platforms only
+```
+
+The CDN layout looks like this:
+
+```text
+cdn.eztxm.de/download/lumen-ide/version/
+  latest/latest.json                 manifest for the updater
+  latest/<platform>/…                linux_amd64, linux_aarch64, macos_arm64,
+                                     windows_x86_64, windows_arm64
+  <version>/<platform>/…             archive (--no-archive turns it off)
+```
+
+Platforms left out of an upload keep their entry in the manifest, and old files under `latest/` only disappear once the new manifest is in place. The target is configurable through `LUMEN_CDN_HOST`, `LUMEN_CDN_USER`, `LUMEN_CDN_PORT`, `LUMEN_CDN_ROOT` and `LUMEN_CDN_URL`.

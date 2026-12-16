@@ -1,0 +1,73 @@
+{
+  "product": "lumen",
+  "version": "0.7.5",
+  "date": "2026-10-19T16:42:46.866Z",
+  "prerelease": false,
+  "notes": "Fixed launching issues",
+  "pageUrl": "https://github.com/ezTxmMC/lumen-ide",
+  "files": [
+    {
+      "name": "Lumen-0.7.5-linux-x86_64.AppImage",
+      "url": "https://cdn.eztxm.de/download/lumen-ide/version/0.7.5/linux_amd64/Lumen-0.7.5-linux-x86_64.AppImage",
+      "size": 137602266,
+      "kind": "AppImage",
+      "sha512": "8JVMnSW60cVjeGwBrgoQRobXb9OrOrs7y9devlz7bnJr8UQsbYukzVFhSsZmx/aWlAkInsSiB/qD/AZHkBZkYw==",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    {
+      "name": "lumen-ide_0.7.5_amd64.deb",
+      "url": "https://cdn.eztxm.de/download/lumen-ide/version/0.7.5/linux_amd64/lumen-ide_0.7.5_amd64.deb",
+      "size": 108624852,
+      "kind": "deb",
+      "sha512": "T3SGaTeHyW3f3/2eY0CVZlN4YSYpwiM7JJQ8YqDhmPtMwZL1zZzel6xaIqfrX2bZi15vRVgZchazLY0gIjxUnw==",
+      "platform": "linux",
+      "arch": "x64"
+    },
+    {
+      "name": "Lumen-0.7.5-win-x64-setup.exe",
+      "url": "https://cdn.eztxm.de/download/lumen-ide/version/0.7.5/windows_x86_64/Lumen-0.7.5-win-x64-setup.exe",
+      "size": 127902881,
+      "kind": "installer",
+      "sha512": "1wKdGwKaNWjXVUBKR3w6Zh7AKmUdlFFPYtYli+Jxtvg9wuf67SlWdrNbpq6t8SueFlKUXTMYUh8pGnz3C+gHYw==",
+      "platform": "windows",
+      "arch": "x64"
+    },
+    {
+      "name": "Lumen-0.7.5-win-x64.zip",
+      "url": "https://cdn.eztxm.de/download/lumen-ide/version/0.7.5/windows_x86_64/Lumen-0.7.5-win-x64.zip",
+      "size": 173818767,
+      "kind": "zip",
+      "sha512": "rnrTA5WQm29CUbyDVzVo2cArW+dj4qDnJo162sP7G3ptRsiB59UdEjvNh/Ktm0otk19UCuGNoDcniOPp2l4dAQ==",
+      "platform": "windows",
+      "arch": "x64"
+    },
+    {
+      "name": "Lumen-0.7.5-win-arm64-setup.exe",
+      "url": "https://cdn.eztxm.de/download/lumen-ide/version/0.7.5/windows_arm64/Lumen-0.7.5-win-arm64-setup.exe",
+      "size": 121593977,
+      "kind": "installer",
+      "sha512": "Im5fbvMRLhQSErTPGenvmA/LsYy/TSErcPJLpil5XFVcu4mjC5Mw0FCtd4Ecvv/0TlEZa3QPZPjPvGwHmwEVbA==",
+      "platform": "windows",
+      "arch": "arm64"
+    },
+    {
+      "name": "Lumen-0.7.5-win-arm64.zip",
+      "url": "https://cdn.eztxm.de/download/lumen-ide/version/0.7.5/windows_arm64/Lumen-0.7.5-win-arm64.zip",
+      "size": 171816460,
+      "kind": "zip",
+      "sha512": "CTcGFSWCzcju+CiKlGxmmTmUe5jpM7ssQFeHWYBw4fQKNF8e6jmoTRVfT/F9WRY3t/Wh45oeeo0P+TLzXdypxw==",
+      "platform": "windows",
+      "arch": "arm64"
+    },
+    {
+      "name": "Lumen-0.7.5-mac-arm64.zip",
+      "url": "https://cdn.eztxm.de/download/lumen-ide/version/0.7.5/macos_arm64/Lumen-0.7.5-mac-arm64.zip",
+      "size": 387822316,
+      "kind": "zip",
+      "sha512": "5jm7Xk7fKF1zrxKETFq7wYWlB/EQH52UvNluZFGSezQrWV2l4BhI6vbnQJxaZwXbrQCz/A7/OvpVFhTgJNGP7A==",
+      "platform": "macos",
+      "arch": "arm64"
+    }
+  ]
+}
