@@ -1,23 +1,29 @@
 Besides chatting, Quorum can keep plans for a workspace and run its chats in processes that outlive the window.
 
-## Plans and the editor
+## Plans
 
-Under **Plan & IDE** you manage workspace plans with versioned tasks, open questions and approvals that are bound to a revision. Approvals are bound to a revision, so they refer to exactly what was reviewed.
+You manage workspace plans with versioned tasks, open questions and approvals. Approvals are bound to a revision, so they refer to exactly what was reviewed.
 
-The built-in Monaco editor opens task files in tabs and protects you from overwriting external changes when you save. TypeScript and Python language servers can be switched on per trusted workspace, for completion, hover, definitions, references and diagnostics.
+Plans have their own CLI. Run `quorum plan --help` for the full list:
 
-| Action               | Shortcut                                                                                              |
-| -------------------- | ----------------------------------------------------------------------------------------------------- |
-| Open a file          | <kbd>Ctrl</kbd> <kbd>P</kbd> (<kbd>Cmd</kbd> <kbd>P</kbd> on macOS)                                   |
-| Search the workspace | <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>F</kbd> (<kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>F</kbd> on macOS) |
+```bash
+quorum plan list [workspace]
+quorum plan show <plan-id>
+quorum plan create <workspace> <title> <definition.json>
+quorum plan revise <plan-id> <expected-revision-id> <definition.json>
+quorum plan approve <plan-id> <revision-id> <scope.json>
+quorum plan ask <plan-id> <revision-id> <question>
+quorum plan answer <plan-id> <question-id> <answer>
+quorum plan export <plan-id>
+```
 
-Plans have a shared CLI too. Run `quorum plan --help` for it. In the terminal UI, `/plans` lists plans and `/plan <id>` opens one.
+Output is JSON, and definitions and approval scopes use the same schema as the desktop app. None of these commands launches an agent. In the terminal UI, `/plans` lists plans and `/plan <id>` opens one.
 
 <Callout type="note">The SQLite-based plan CLI needs Node 24 or newer.</Callout>
 
 ## Independent chat processes
 
-Desktop chats run through a Rust host with a separate provider adapter, so a chat does not depend on the window that started it.
+Every chat runs under its own supervisor process with an event journal, so a chat does not depend on the window that started it.
 
 - When you close Quorum, you can let running chats **finish** or **stop all** chat processes.
 - On the next start, running requests and finished results are reattached.

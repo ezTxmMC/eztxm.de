@@ -31,6 +31,8 @@ export interface AppInfo {
   devBuild?: { url: string; text: string }
   /** Build-time snapshot of the latest release. */
   release: Release
+  /** Where newer releases are looked up at runtime. Omit for apps that don't publish on GitHub. */
+  github?: { repo: string; stable: boolean }
 }
 
 export const lumen: AppInfo = {
@@ -108,37 +110,45 @@ export const quorum: AppInfo = {
   name: 'Quorum',
   tagline: 'All models. One table.',
   summary:
-    'A desktop app for Claude Code, GPT Codex, Antigravity (Gemini), OpenCode, Ollama, llama.cpp and OpenAI-compatible APIs, with a multi-agent mode.',
+    'A native Rust desktop workspace for AI chats and coding agents: Claude Code, GPT Codex, Antigravity, Kimi Code, OpenCode, Ollama and OpenAI-compatible APIs, with workflows, a 3D Studio and a multi-agent mode.',
   mark: '/img/apps/quorum.svg',
   repo: 'https://github.com/ezTxmMC/quorum',
   license: 'MIT',
-  status: 'Pre-release. Builds are development snapshots.',
+  status: 'Builds come in three channels: dev, beta and release. Expect rough edges.',
   highlights: [
     {
       title: 'Your logins, your models',
-      text: 'Quorum runs the claude, codex, agy and opencode CLIs headlessly with the logins you already have. Ollama and llama.cpp cover local models, and any OpenAI-compatible API works with a base URL.',
+      text: 'Quorum runs the Claude Code, GPT Codex, Antigravity, Kimi Code and OpenCode CLIs headlessly with the logins you already have. ACP agents, Ollama and local GGUF models are supported too, and any OpenAI- or Anthropic-compatible API works with a base URL.',
     },
     {
       title: 'Multi-agent mode',
       text: 'Models work together, check each other and hand back one shared result. A quorum is the minimum number of votes a group needs to decide, and that is the idea.',
     },
     {
-      title: 'The terminal too',
-      text: 'quorum --tui runs a terminal UI that also works over SSH without a display. quorum -p "prompt" prints a one-shot answer to stdout, read-only by default.',
+      title: 'Live usage and limits',
+      text: 'See how much of your Claude Code, GPT Codex, Antigravity and Kimi Code limits you have used, in the settings and right in the chat composer.',
     },
     {
-      title: 'Plans and an editor',
-      text: 'Keep workspace plans with versioned tasks, open questions and approvals bound to a revision. A Monaco editor and TypeScript and Python language servers are built in, per trusted workspace.',
+      title: 'Workflows, terminal and 3D Studio',
+      text: 'Chain agents into workflows, work in multi-tab terminals with a real PTY, and build scenes in the built-in 3D Studio.',
+    },
+    {
+      title: 'Quorum Remote',
+      text: 'Reach your desktop from your phone through a WebSocket relay. There is an Android client built in Rust.',
     },
     {
       title: 'Chats outlive the window',
-      text: 'Chats run in a separate Rust host. Close the window and running chats can finish; restart and they reattach with their results.',
+      text: 'Each chat runs under its own supervisor with an event journal. Close the window and running chats can finish; restart and they reattach with their results.',
+    },
+    {
+      title: 'The terminal too',
+      text: 'quorum --tui runs a terminal UI that also works over SSH without a display. quorum -p "prompt" prints a one-shot answer to stdout, read-only by default. Workspace plans have their own quorum plan CLI.',
     },
   ],
-  stack: ['Electron', 'React', 'TypeScript', 'Rust', 'react-router', 'Tailwind CSS 4', 'Monaco'],
+  stack: ['Rust', 'GPUI', 'SQLite', 'TypeScript', 'Node.js'],
   install: {
     linux: {
-      title: 'Linux',
+      title: 'Linux (x64)',
       steps: [
         'Install the .deb, or make the AppImage executable and run it.',
         'Quorum drives the provider CLIs you already use, so sign in to those first.',
@@ -146,11 +156,19 @@ export const quorum: AppInfo = {
       ],
       code: `sudo apt install ./Quorum-*-linux-amd64.deb\n\n# or\nchmod +x Quorum-*-linux-x86_64.AppImage\n./Quorum-*-linux-x86_64.AppImage\n\n# verify\nsha256sum -c SHA256SUMS.txt --ignore-missing`,
     },
-  },
-  missing: {
-    windows:
-      'No Windows build is published yet. You can build one from source with npm run dist:win.',
-    macos: 'No macOS build is published yet. You can build one from source with npm run dist:mac.',
+    windows: {
+      title: 'Windows (x64)',
+      steps: [
+        'Run the installer (.exe). The ZIP runs from any folder.',
+        'The builds are not code-signed, so Windows SmartScreen may ask for confirmation the first time.',
+      ],
+    },
+    macos: {
+      title: 'macOS (Apple Silicon)',
+      steps: [
+        'Open the DMG and drag Quorum to Applications. The builds are neither signed nor notarized, so on first launch right-click the app and choose Open.',
+      ],
+    },
   },
   snippet: {
     title: 'From the command line',
@@ -159,6 +177,7 @@ export const quorum: AppInfo = {
   },
   docs: '/docs/quorum/getting-started',
   release: quorumSnapshot as unknown as Release,
+  github: { repo: 'ezTxmMC/quorum', stable: false },
 }
 
 export const voltLauncher: AppInfo = {
@@ -166,65 +185,69 @@ export const voltLauncher: AppInfo = {
   name: 'Volt Launcher',
   tagline: 'A modern Minecraft launcher.',
   summary:
-    'Multiple accounts, all common mod loaders, and content from Modrinth, CurseForge, Technic and FTB. The interface is Electron and React, the backend is written in Novus.',
+    'A native Minecraft launcher written completely in Novus: multiple accounts, all common mod loaders, synced packs, and content from Modrinth, CurseForge, Technic and FTB, in one standalone app.',
   mark: '/img/apps/volt-launcher.webp',
   repo: 'https://github.com/ezTxmMC/volt-launcher',
   license: 'AGPL-3.0',
-  status: 'Early releases. Features are still moving over from the old Java version.',
+  status: 'Pre-1.0. Builds come as stable releases, betas and a rolling dev build.',
   highlights: [
     {
       title: 'Every common loader',
-      text: 'Profiles for Vanilla, Fabric, Quilt, Forge and NeoForge, each with its own game folder, memory, Java path and JVM arguments.',
+      text: 'Profiles for Vanilla, Fabric, Quilt, Forge and NeoForge, each with its own game folder, memory, Java path and JVM arguments. Switch the Minecraft version or loader of a profile in place, with automatic mod updates and warnings.',
     },
     {
       title: 'Content from four sources',
       text: 'Browse Modrinth, CurseForge, Technic and FTB. CurseForge needs a developer key that can’t live inside a desktop app, so it goes through a small bridge service. Without it, the other three keep working.',
     },
     {
-      title: 'More than one account',
-      text: 'Use several Minecraft accounts side by side instead of signing out and in.',
+      title: 'Synced Packs',
+      text: 'Keep mod lists in sync across profiles, with a Latest Mode, rename, copy and collapse, and an automatic sync before every launch.',
     },
     {
-      title: 'A backend written in Novus',
-      text: 'The app starts a backend that handles profiles, mods, downloads and launching. They talk over a local HTTP service with a per-session token that never reaches the UI.',
+      title: 'Accounts, skins and game data',
+      text: 'Use several Microsoft accounts side by side, manage skins, and look after worlds, servers, screenshots, logs and backups. Import from other launchers.',
     },
     {
-      title: 'Discord presence, if you want it',
-      text: 'Optional Rich Presence: enter your own Discord application ID in the settings. Without one, the launcher just reports “not configured”.',
+      title: 'One native app',
+      text: 'The backend and the .nvh interface are a single Novus program. It opens as a native window with WebKitGTK, WebView2 or WKWebView, with no Electron and no separate backend process.',
+    },
+    {
+      title: 'Built for daily use',
+      text: 'A split-pane settings window with search and font scaling, Temurin Java 25 handling, a Java Edition news hub for releases and snapshots, live logs, and German and English translations.',
     },
     {
       title: 'Runs where you play',
-      text: 'Linux, Windows and macOS, as AppImage, deb, rpm, Flatpak, installer, MSI, DMG or a plain archive. Most targets come for x64 and ARM64.',
+      text: 'Linux and Windows on x64 and ARM64, and macOS on Apple Silicon, as deb, rpm, AppImage, setup, MSI, MSIX, pkg, DMG or a plain archive.',
     },
   ],
-  stack: ['Electron', 'React', 'TypeScript', 'Novus', 'react-router', 'Tailwind CSS'],
+  stack: ['Novus', '.nvh', 'Tailwind CSS 4.3', 'WebKitGTK', 'WebView2', 'WKWebView'],
   install: {
     linux: {
       title: 'Linux',
       steps: [
         'AppImage: make it executable and run it.',
-        'Prefer a package? The .deb, .rpm and Flatpak files install the usual way. All of them come for x64 and ARM64.',
+        'Prefer a package? The .deb and .rpm files install the usual way. All of them come for x64 and ARM64.',
       ],
-      code: `chmod +x VoltLauncher-*-linux-x86_64.AppImage\n./VoltLauncher-*-linux-x86_64.AppImage\n\n# or\nsudo apt install ./VoltLauncher-*-linux-amd64.deb\nsudo dnf install ./VoltLauncher-*-linux-x86_64.rpm\nflatpak install --user ./VoltLauncher-*-linux-x86_64.flatpak`,
+      code: `chmod +x VoltLauncher-*-linux-x86_64.AppImage\n./VoltLauncher-*-linux-x86_64.AppImage\n\n# or\nsudo apt install ./VoltLauncher-*-linux-amd64.deb\nsudo dnf install ./VoltLauncher-*-linux-x86_64.rpm`,
     },
     windows: {
       title: 'Windows',
       steps: [
-        'Run the installer (.exe), or the MSI if you prefer one. The ZIP runs from any folder.',
+        'Run the setup (.exe), or the MSI or MSIX if you prefer one. The ZIP runs from any folder.',
         'The builds are not code-signed, so Windows SmartScreen may ask for confirmation the first time.',
       ],
     },
     macos: {
       title: 'macOS (Apple Silicon)',
       steps: [
-        'Open the DMG and drag Volt Launcher to Applications. The builds are neither signed nor notarized, so on first launch right-click the app and choose Open.',
+        'Open the DMG and drag Volt Launcher to Applications, or run the .pkg installer. The builds are neither signed nor notarized, so on first launch right-click the app and choose Open.',
       ],
     },
   },
   snippet: {
     title: 'Run it from source',
     caption:
-      'The app starts the Novus backend by itself, so two commands get you a working launcher.',
+      'Volt Launcher is a single Novus project, so with novusc on your PATH it is one command to start.',
     Content: VoltSnippet,
   },
   devBuild: {
@@ -233,6 +256,9 @@ export const voltLauncher: AppInfo = {
   },
   docs: '/docs/volt-launcher/getting-started',
   release: voltSnapshot as unknown as Release,
+  // Best channel wins: a release beats a beta, which beats the rolling "dev" build.
+  github: { repo: 'ezTxmMC/volt-launcher', stable: true },
 }
 
-export const apps = [lumen, quorum, voltLauncher] as const
+// Lumen is switched off for now: add it back here to bring its page, card and downloads back.
+export const apps = [quorum, voltLauncher] as const

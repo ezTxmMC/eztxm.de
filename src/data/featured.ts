@@ -12,7 +12,7 @@ export const featured: FeaturedProject[] = [
     summary:
       'A self-hosting programming language that compiles to portable C. It combines the best of Java, Go and Kotlin, and ships one native binary.',
     language: 'C',
-    docs: '/docs/novus/getting-started',
+    docs: '/docs/novus/introduction',
   },
   {
     repo: 'ezTxmMC/blatt',

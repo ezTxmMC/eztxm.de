@@ -7,9 +7,9 @@
     "node": ">=22.22"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "prebuild": "node scripts/sync-releases.ts && node scripts/sync-novus.ts",
+    "dev": "node --env-file-if-exists=.env scripts/sync-contact.ts && vite",
+    "build": "tsc -b && vite build && node scripts/prerender.ts",
+    "prebuild": "node --env-file-if-exists=.env scripts/sync-contact.ts && node scripts/sync-releases.ts && node scripts/sync-novus.ts",
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "lint": "eslint .",
@@ -17,7 +17,8 @@
     "sync:releases": "node scripts/sync-releases.ts",
     "api": "node --env-file-if-exists=.env server/index.ts",
     "api:password": "node server/hash-password.ts",
-    "sync:novus": "node scripts/sync-novus.ts"
+    "sync:novus": "node scripts/sync-novus.ts",
+    "sync:contact": "node --env-file-if-exists=.env scripts/sync-contact.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

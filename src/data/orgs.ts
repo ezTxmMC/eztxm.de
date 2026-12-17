@@ -16,19 +16,10 @@ export const orgs: OrgConfig[] = [
     login: 'Phreox',
     name: 'Phreox',
     summary:
-      'Modern communication software that combines the best of Discord, Yapin’ and TeamSpeak in one platform.',
+      'Modern communication software that combines the best of Discord and TeamSpeak in one platform.',
     site: 'https://phreox.com',
     logo: '/img/orgs/phreox.png',
     browsable: false,
-  },
-  {
-    login: 'CrayonSMP',
-    name: 'CrayonSMP',
-    summary:
-      'Over the Horizon. A Minecraft SMP with its own plugins, custom world generation and documentation.',
-    site: 'https://crayonsmp.com',
-    logo: '/img/orgs/crayonsmp.png',
-    browsable: true,
   },
   {
     login: 'VesperiaNET',
@@ -36,22 +27,6 @@ export const orgs: OrgConfig[] = [
     summary: 'A modern, performant Minecraft server network.',
     site: 'https://vesperia.net',
     logo: '/img/orgs/vesperianet.png',
-    browsable: false,
-  },
-  {
-    login: 'ByteUnion',
-    name: 'ByteUnion',
-    summary: 'Coding with style. Simple, functional libraries for Java, Go and the web.',
-    site: 'https://byteunion.net',
-    logo: '/img/orgs/byteunion.png',
-    browsable: true,
-  },
-  {
-    login: 'NyfplexStudios',
-    name: 'Nyfplex Studios',
-    summary: 'A studio based in Germany.',
-    site: 'https://nyfplexstudios.com',
-    logo: '/img/orgs/nyfplexstudios.png',
     browsable: false,
   },
 ]

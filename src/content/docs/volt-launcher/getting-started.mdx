@@ -1,13 +1,12 @@
-Volt Launcher is a modern Minecraft launcher: multiple accounts, all common mod loaders, and content from Modrinth, CurseForge, Technic and FTB.
+Volt Launcher is a modern, native Minecraft launcher written completely in [Novus](/docs/novus/introduction). The backend and the `.nvh` interface are one program that opens as a standalone desktop window. It supports multiple Microsoft accounts, skins, all common mod loaders (Vanilla, Fabric, Forge, NeoForge, Quilt), Synced Packs, game data management and content from Modrinth, CurseForge, Technic and FTB.
 
-<Callout type="note" title="Early releases">
-  Volt Launcher is at 0.x. The feature set is still being carried over from the old Java version, so
-  expect gaps.
+<Callout type="note" title="Pre-1.0">
+  Volt Launcher is at 0.x. Builds come as stable releases, betas and a rolling dev build.
 </Callout>
 
 ## Install
 
-Download the build for your system from the [Volt Launcher page](/volt-launcher#download). It is published for Linux, Windows and macOS (Apple Silicon), and for most targets on x64 and ARM64.
+Download the build for your system from the [Volt Launcher page](/volt-launcher#download). It is published for Linux and Windows on x64 and ARM64, and for macOS on Apple Silicon.
 
 ### Linux
 
@@ -18,52 +17,66 @@ chmod +x VoltLauncher-*-linux-x86_64.AppImage
 ./VoltLauncher-*-linux-x86_64.AppImage
 ```
 
-Prefer your package manager? Install the `.deb`, the `.rpm` or the Flatpak:
+Prefer your package manager? Install the `.deb` or the `.rpm`:
 
 ```bash
 sudo apt install ./VoltLauncher-*-linux-amd64.deb
 sudo dnf install ./VoltLauncher-*-linux-x86_64.rpm
-flatpak install --user ./VoltLauncher-*-linux-x86_64.flatpak
 ```
 
 ### Windows
 
-Run the installer (`.exe`), or the MSI. The ZIP runs from any folder without installing.
+Run the setup (`.exe`). The MSI and MSIX packages are there if you prefer one, and the ZIP runs from any folder. The builds are not code-signed, so Windows SmartScreen may ask for confirmation the first time.
 
 ### macOS
 
-Open the DMG and drag Volt Launcher to Applications. The builds are neither signed nor notarized, so on first launch right-click the app and choose **Open**.
+Open the DMG and drag Volt Launcher to Applications, or run the `.pkg` installer. The builds are neither signed nor notarized, so on first launch right-click the app and choose **Open**.
 
 Every release publishes a `SHA256SUMS.txt`, so you can check what you downloaded.
 
 ## How it is built
 
-The launcher consists of two parts that talk to each other over a local HTTP service.
+Volt Launcher is a single Novus project.
 
-| Part       | Contents                                                                                                                  |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `app/`     | Electron app with React, TypeScript, react-router, Tailwind and Iconify. It starts the backend as a subprocess.           |
-| `backend/` | Backend written in [Novus](/docs/novus/getting-started): profiles, mods, content, launch, accounts, game data and system. |
-| `bridge/`  | A Node service that holds the CurseForge API key.                                                                         |
-| `docs/`    | Architecture, API contract and the state of the feature set.                                                              |
+| Path           | Contents                                                                                                                                                            |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `project.nv`   | the project manifest: entry point, `mode "window"`, icon, bundle metadata and the `nvh-tailwindcss` dependency                                                      |
+| `src/`         | `main.nv` and all backend packages (accounts, launch, mods, providers, game data, Synced Packs, profiles, imports and more), plus the `.nvh` interface in `src/ui/` |
+| `styles/`      | the Tailwind CSS 4.3 theme and design tokens, compiled with `nvh-tailwindcss`                                                                                       |
+| `tests/`       | pure Novus test suites for unit, integration and online tests, run by `novusc test`                                                                                 |
+| `volt-bridge/` | a standalone Novus service that holds the CurseForge API key                                                                                                        |
 
-The interface never talks to the backend directly. It calls the Electron main process, which makes the request with a random per-session token, so the backend needs no CORS and the token never reaches the page.
+The window is native: WebKitGTK on Linux, WebView2 on Windows and WKWebView on macOS.
 
 ## Run it from source
 
-You need Node with pnpm, and the Novus compiler `novusc` on your `PATH` (see [Novus: getting started](/docs/novus/getting-started)).
+You need the Novus compiler `novusc` on your `PATH` (see [Novus: installation](/docs/novus/installation)).
 
 ```bash
-# 1. Build the backend (creates backend/dist/volt-backend)
-cd backend && scripts/build.sh && scripts/smoke.sh && cd ..
+# run directly as a native desktop app
+novusc run
 
-# 2. Start the app. It starts the backend itself.
-cd app && pnpm install && pnpm dev
+# or build a standalone executable and start it
+novusc build
+./volt-launcher
 
-# Or: just the UI in the browser, with mock data and no backend
-cd app && pnpm dev:web
+# run the offline unit and integration tests
+novusc test -j 4 tests/unit tests/integration
+
+# run the live online tests (Modrinth, Mojang, Forge, Microsoft)
+novusc test tests/online
 ```
 
-Tests for the individual modules are in `backend/tests/`. Some of them need network access, which is noted at the top of each script.
+### Options
+
+```bash
+./volt-launcher                      # native desktop window
+./volt-launcher --devtools           # with WebView DevTools enabled
+./volt-launcher --serve              # serve the UI in a browser on http://localhost:8080 (--port <n>)
+./volt-launcher --build-css          # rebuild public/app.css with nvh-tailwindcss
+./volt-launcher --selftest           # headless UI and backend check
+./volt-launcher --data-dir <dir>     # custom data folder (default ~/.voltlauncher)
+./volt-launcher --api-only --port <n> --token <hex>   # headless JSON API
+```
 
 Next: [packaging, CurseForge and Discord presence](/docs/volt-launcher/packaging).

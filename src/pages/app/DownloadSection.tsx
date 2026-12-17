@@ -80,7 +80,13 @@ export function DownloadSection({ app, release, detected }: Props) {
         {PLATFORMS.map((platform) => {
           const files = release.files.filter((f) => f.platform === platform)
           const install = app.install[platform]
-          const missing = app.missing?.[platform]
+          // A platform the app supports stays visible even when this release has no file for it yet
+          // (a macOS build can land a little after the others), so nobody thinks it was dropped.
+          const missing =
+            app.missing?.[platform] ??
+            (install
+              ? `No ${PLATFORM_LABEL[platform]} build is attached to this release yet. It may still be on its way, so check the release on GitHub.`
+              : undefined)
           if (files.length === 0 && !missing) return null
           const recommended = platform === detected && files.length > 0
           // x64 is what most people need. Other architectures sit one click away.

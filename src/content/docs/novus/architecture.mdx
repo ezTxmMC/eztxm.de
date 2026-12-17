@@ -1,0 +1,103 @@
+`novusc` is a straight pipeline from text to C. Every stage is a package of
+Novus files under
+[compiler/](https://github.com/ezTxmMC/novus/tree/master/compiler).
+
+```
+source .nv
+   │  lexer/      tokens as strings:  "IDENT main.nv:3 println"
+   ▼
+tokens
+   │  parser/     s-expression AST, also strings
+   ▼
+(method main void (params) (annos) (block ...))
+   │  loader/     resolves imports, flattens every file into one list
+   ▼
+declarations
+   │  codegen/    index, semantic checks, C emission
+   ▼
+one .c file  ──►  cc  ──►  native binary
+```
+
+## The packages
+
+| Package | Job |
+|---|---|
+| `lexer/` | characters to tokens (`tokens.nv`, `chars.nv`, `lexer.nv`) |
+| `parser/` | tokens to an s-expression AST (`expressions`, `statements`, `members`, `declarations`) |
+| `ast/` | navigating the string AST (`nodeChild`, `nodeCount`, ...) |
+| `loader/` | `import` resolution: files, std modules, dependencies |
+| `codegen/` | program index, checks, expressions, statements, methods, whole program |
+| `project/` | `project.nv` manifests and git dependencies |
+| `std/` | the standard library, embedded as strings |
+| `driver/` | the command line and the call into the C compiler |
+
+## Everything is a string
+
+The AST is not a tree of objects but nested s-expressions in plain strings:
+
+```
+(method greet string (params (p string name)) (annos)
+  (block (at hello.nv:4 (return (+ (str "Hello, ") name)))))
+```
+
+That sounds slow, and it is not free - but it kept the compiler small enough
+to bootstrap itself early, and it means every intermediate form can be
+printed and diffed. `ast/sexp.nv` provides the accessors.
+
+## The runtime
+
+Compiled programs embed
+[runtime/novus_rt.h](https://github.com/ezTxmMC/novus/blob/master/runtime/novus_rt.h),
+which includes one part per subsystem (`nv_values.h`, `nv_memory.h`,
+`nv_classes.h`, `nv_threads.h`, `nv_json.h`, ...): values, arrays, maps,
+classes, the standard library natives and the garbage collector.
+
+On 64-bit platforms, values use **offset NaN-boxing** (`nv_values.h`): every
+IEEE-754 `double` and every 51-bit signed integer lives directly in the 64-bit
+`nv` word without allocating on the heap, while heap pointers (`< 2^48`) stay
+unmasked. A heap value header (`NvVal`) is 16 bytes; an object is one flat
+`NV_GC_PTRS` block of `NvVal` header followed immediately by its field slots,
+addressed by index (the field names live in the class), putting a two-field
+instance at 32 bytes. Maps store entries in insertion order behind a
+single-hash open-addressed index and sort lazily, so lookups are O(1) while
+iteration stays in key order.
+
+Memory is managed by a custom region slab allocator and mark-sweep collector
+(`nv_memory.h`). The heap is split into compact **64 KB regions** across 38
+size classes (16 B .. 16 KB) and three heap kinds (`SCAN`, `PTRS`, `ATOMIC`);
+every thread allocates from bounded 8 KB slices via a 3-instruction deferred-bitmap
+bump pointer without a lock, and large buffers grow in-place (`mremap` on Linux)
+or unmap replaced blocks immediately. A collection runs once 75% of the live set
+(at least 4 MB) has been allocated: it stops the other threads, scans stacks and
+virtual thread stacks conservatively, marks using precomputed reciprocal-division
+multipliers, sweeps in O(1) into partial lists and promptly returns excess empty
+regions to the operating system.
+
+```c
+struct NvVal {
+    unsigned char type;
+    unsigned char owns;
+    unsigned char flags;
+    int slen;
+    union { long long i; double f; const char *s; NvArr *a; NvMap *m; NvClass *cls; };
+};
+```
+
+## Generated C
+
+Locals become `l_name`, top-level constants `g_NAME`, free methods
+`f_name_N` (N = arity, with `_vK` variants plus a dispatcher for overloads),
+class methods `m_Class_name_N(nv self, nv *args, int n)`, constructors
+`c_Class`. Start-up registers the classes, initializes constants, constructs
+the enum values and calls `main`.
+
+```bash
+novusc emit hello.nv | head -30    # see it for yourself
+```
+
+## Why C
+
+C is the most portable target there is: every platform has a compiler, the
+output is debuggable, and cross compiling is just another `cc`. It also makes
+the bootstrap possible - the checked-in `bootstrap/novusc.c` is nothing but
+the compiler's own output.

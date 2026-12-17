@@ -133,7 +133,7 @@ export function Component() {
         description={doc.page.description}
       />
 
-      <article className="min-w-0">
+      <article key={`${product}/${page}`} className="page-in min-w-0">
         <p className="mb-3 text-[0.95rem]">
           <Link to="/docs" className="link">
             Docs
@@ -142,6 +142,14 @@ export function Component() {
             /
           </span>
           <span className="text-muted">{doc.product.name}</span>
+          {doc.page.group && (
+            <>
+              <span className="mx-2 text-muted" aria-hidden>
+                /
+              </span>
+              <span className="text-muted">{doc.page.group}</span>
+            </>
+          )}
         </p>
         <h1 className="mb-4 max-w-3xl text-[clamp(2.25rem,1.4rem+3.5vw,3.75rem)] font-extrabold leading-[1.02] tracking-tight">
           {doc.page.title}

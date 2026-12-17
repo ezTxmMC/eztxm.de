@@ -1,10 +1,10 @@
 ```bash
-# build the backend (written in Novus), then run its smoke tests
-cd backend && scripts/build.sh && scripts/smoke.sh && cd ..
+# run directly as a native desktop app (needs novusc on your PATH)
+novusc run
 
-# start the app: it launches the backend itself
-cd app && pnpm install && pnpm dev
+# or build a standalone executable and start it
+novusc build && ./volt-launcher
 
-# or the UI alone in the browser, with mock data and no backend
-cd app && pnpm dev:web
+# headless check of the UI and the backend
+./volt-launcher --selftest
 ```

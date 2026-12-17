@@ -1,0 +1,25 @@
+```nv
+package main
+
+import bridge
+import hardware
+import web
+import @ui/Monitor
+
+define class SystemApi {
+    method stats(): map<string, object> {
+        return {
+            "cpu": hardware.cpuUsage(120),
+            "ram": hardware.memory()["usedPercent"]
+        }
+    }
+}
+
+method main {
+    bridge.expose("sys", SystemApi())
+    web.open(Monitor(), "System Studio", 1180, 760)
+}
+
+// $ novusc build main.nv -o studio
+// Zero Electron. Native WebKitGTK / WebView2 / WKWebView.
+```

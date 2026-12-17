@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 
 import { AvatarSticker } from '@/components/AvatarSticker'
 import { RepoLanguage } from '@/components/RepoParts'
+import { RevealEmail } from '@/components/RevealEmail'
 import { profile } from '@/data/site'
 import { useAllRepos } from '@/hooks/useGithub'
 import { useSiteConfig } from '@/hooks/useSiteConfig'
@@ -103,12 +104,14 @@ export function Hero() {
             <Link to="/projects" className="btn btn-primary">
               See projects
             </Link>
-            <Link to="/lumen" className="btn">
-              Download Lumen
+            <Link to="/novus" className="btn">
+              Explore Novus
             </Link>
-            <a className="link ml-1 text-[0.98rem]" href={`mailto:${me.email}`}>
-              {me.email}
-            </a>
+            <RevealEmail
+              kind="contact"
+              buttonClassName="link ml-1 inline-flex items-center gap-2 text-[0.98rem]"
+              linkClassName="link ml-1 text-[0.98rem]"
+            />
           </div>
         </div>
 

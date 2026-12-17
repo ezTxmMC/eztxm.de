@@ -8,8 +8,6 @@ export const profile = {
   role: 'Fullstack developer & infrastructure engineer',
   location: 'Germany',
   training: 'in training as an IT specialist for application development',
-  email: 'contact@eztxm.de',
-  businessEmail: 'business@eztxm.de',
   github: 'https://github.com/ezTxmMC',
 } as const
 
@@ -17,6 +15,12 @@ export const profile = {
  * Short links. Served client-side by the router (nginx falls back to index.html),
  * and used directly by the social links below.
  */
+/**
+ * Teams (organisations) are switched off for now: no section on the home page, no team pages,
+ * and the project list only shows my own repositories. Set this to true to bring them back.
+ */
+export const TEAMS_ENABLED = false
+
 export const REDIRECTS = {
   '/dc': 'https://discord.com/users/645244181756903426',
   '/yt': 'https://youtube.com/@eztxmmc',
@@ -42,8 +46,8 @@ export const socials: { id: SocialId; label: string; href: string }[] = [
 
 export const nav = [
   { to: '/projects', label: 'Projects' },
-  { to: '/lumen', label: 'Lumen' },
   { to: '/quorum', label: 'Quorum' },
+  { to: '/novus', label: 'Novus' },
   { to: '/volt-launcher', label: 'Volt Launcher' },
   { to: '/docs', label: 'Docs' },
   { to: '/about', label: 'About' },

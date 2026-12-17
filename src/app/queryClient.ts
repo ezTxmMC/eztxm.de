@@ -31,7 +31,7 @@ export const persistOptions = {
   persister,
   maxAge: DAY,
   // Bump to drop every visitor's cached shape after a breaking change.
-  buster: '3',
+  buster: '4',
   dehydrateOptions: {
     shouldDehydrateQuery: (query: { state: { status: string }; queryKey: readonly unknown[] }) =>
       query.state.status === 'success' && PERSISTED.has(String(query.queryKey[0])),

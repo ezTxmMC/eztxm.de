@@ -1,26 +1,57 @@
 {
   "product": "quorum",
-  "version": "1.0.0-dev.673591b7",
-  "date": "2026-11-03T16:36:00Z",
+  "version": "1.0.0-beta.2",
+  "date": "2026-12-16T03:53:22Z",
   "prerelease": true,
-  "pageUrl": "https://github.com/ezTxmMC/quorum/releases/tag/1.0.0-dev.673591b7",
-  "checksumsUrl": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-dev.673591b7/SHA256SUMS.txt",
+  "pageUrl": "https://github.com/ezTxmMC/quorum/releases/tag/1.0.0-beta.2",
   "files": [
     {
-      "name": "Quorum-1.0.0-dev.673591b7-linux-x86_64.AppImage",
-      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-dev.673591b7/Quorum-1.0.0-dev.673591b7-linux-x86_64.AppImage",
-      "size": 162667214,
+      "name": "Quorum-1.0.0-beta.2-linux-x86_64.AppImage",
+      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-beta.2/Quorum-1.0.0-beta.2-linux-x86_64.AppImage",
+      "size": 145526794,
       "platform": "linux",
       "arch": "x64",
       "kind": "AppImage"
     },
     {
-      "name": "Quorum-1.0.0-dev.673591b7-linux-amd64.deb",
-      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-dev.673591b7/Quorum-1.0.0-dev.673591b7-linux-amd64.deb",
-      "size": 127294948,
+      "name": "Quorum-1.0.0-beta.2-linux-amd64.deb",
+      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-beta.2/Quorum-1.0.0-beta.2-linux-amd64.deb",
+      "size": 113613660,
       "platform": "linux",
       "arch": "x64",
       "kind": "deb"
+    },
+    {
+      "name": "Quorum-1.0.0-beta.2-win-x64.exe",
+      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-beta.2/Quorum-1.0.0-beta.2-win-x64.exe",
+      "size": 133759515,
+      "platform": "windows",
+      "arch": "x64",
+      "kind": "installer"
+    },
+    {
+      "name": "Quorum-1.0.0-beta.2-win-x64.zip",
+      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-beta.2/Quorum-1.0.0-beta.2-win-x64.zip",
+      "size": 172114992,
+      "platform": "windows",
+      "arch": "x64",
+      "kind": "zip"
+    },
+    {
+      "name": "Quorum-1.0.0-beta.2-mac-arm64.dmg",
+      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-beta.2/Quorum-1.0.0-beta.2-mac-arm64.dmg",
+      "size": 145503162,
+      "platform": "macos",
+      "arch": "arm64",
+      "kind": "dmg"
+    },
+    {
+      "name": "Quorum-1.0.0-beta.2-mac-arm64.zip",
+      "url": "https://github.com/ezTxmMC/quorum/releases/download/1.0.0-beta.2/Quorum-1.0.0-beta.2-mac-arm64.zip",
+      "size": 143714356,
+      "platform": "macos",
+      "arch": "arm64",
+      "kind": "zip"
     }
   ]
 }

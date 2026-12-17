@@ -169,7 +169,7 @@ export function FeaturedSection({ draft, setDraft }: { draft: Draft; setDraft: S
           <TextInput
             label="Docs path"
             value={f.docs}
-            placeholder="/docs/novus/getting-started"
+            placeholder="/docs/novus/introduction"
             hint="A page on this site. Optional."
             onChange={(docs) => set(patchAt(draft.featured, i, { docs }))}
           />
@@ -291,12 +291,6 @@ export function ProfileSection({ draft, setDraft }: { draft: Draft; setDraft: Se
           value={p.name}
           onChange={(name) => set({ name })}
           maxLength={40}
-        />
-        <TextInput
-          label="Contact email"
-          type="email"
-          value={p.email}
-          onChange={(email) => set({ email })}
         />
         <TextInput
           label="Role"

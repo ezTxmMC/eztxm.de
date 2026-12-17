@@ -2,7 +2,7 @@ import { createBrowserRouter, redirect } from 'react-router'
 
 import { ExternalRedirect } from '@/components/ExternalRedirect'
 import { docProducts } from '@/content/docs/manifest'
-import { REDIRECTS } from '@/data/site'
+import { REDIRECTS, TEAMS_ENABLED } from '@/data/site'
 
 import { Layout } from './Layout'
 import { RouteError } from './RouteError'
@@ -17,10 +17,13 @@ export const router = createBrowserRouter([
       { index: true, lazy: () => import('@/pages/Home') },
       { path: 'projects', lazy: () => import('@/pages/Projects') },
       { path: 'about', lazy: () => import('@/pages/About') },
-      { path: 'lumen', lazy: () => import('@/pages/Lumen') },
+      // Lumen is switched off for now: { path: 'lumen', lazy: () => import('@/pages/Lumen') },
       { path: 'quorum', lazy: () => import('@/pages/Quorum') },
+      { path: 'novus', lazy: () => import('@/pages/Novus') },
+      { path: 'novus/benchmarks', lazy: () => import('@/pages/NovusBenchmarks') },
       { path: 'volt-launcher', lazy: () => import('@/pages/VoltLauncher') },
-      { path: 'org/:org', lazy: () => import('@/pages/Organization') },
+      // Team pages are switched off for now (TEAMS_ENABLED in data/site.ts).
+      ...(TEAMS_ENABLED ? [{ path: 'org/:org', lazy: () => import('@/pages/Organization') }] : []),
       { path: 'imprint', lazy: () => import('@/pages/Imprint') },
       { path: 'admin', lazy: () => import('@/pages/Admin') },
       {

@@ -2,41 +2,50 @@ How to build installers for every platform, and how to set up CurseForge and Dis
 
 ## Packaging
 
-One run builds all targets. The backend binaries are built beforehand for each target:
+Installers and portable archives come from `novusc bundle`, which reads the app metadata (name, icon, identifier, author) from `project.nv`:
 
 ```bash
-cd backend && scripts/build-release.sh     # all targets into backend/dist/<os>-<arch>/
-cd app && pnpm package                     # all Linux, Windows and macOS targets into app/release/
-cd app && node scripts/package.mjs win-x64 # a single target only
+novusc bundle -f desktop -o dist                      # the formats of the current system
+novusc bundle -f linux --arch x64 -o dist             # deb, rpm, AppImage, zip
+novusc bundle -f exe,msix,windows-zip --arch x64 -o dist
 ```
 
-| Target                     | Formats                                  | Built on                                                                |
-| -------------------------- | ---------------------------------------- | ----------------------------------------------------------------------- |
-| `linux-x64`, `linux-arm64` | AppImage, deb, rpm, zip, tar.gz, flatpak | Linux (deb and rpm via Docker, see below)                               |
-| `win-x64`, `win-arm64`     | exe (NSIS), msi, zip                     | Linux with Wine, or Windows                                             |
-| `mac-arm64`                | dmg, zip                                 | macOS for the DMG (`app/scripts/package-mac.sh`); the ZIP also on Linux |
+| Target                     | Formats                     | Built on                          |
+| -------------------------- | --------------------------- | --------------------------------- |
+| `linux-x64`, `linux-arm64` | deb, rpm, AppImage, zip     | Linux, cross-targeting glibc 2.28 |
+| `win-x64`, `win-arm64`     | setup (exe), msi, msix, zip | Linux (cross) or Windows          |
+| `mac-arm64`                | pkg, dmg, zip               | macOS                             |
 
 A few notes:
 
-- **deb and rpm** need `dpkg-deb` and `rpmbuild`. On systems without them, the build runs in the `electronuserland/builder` container. Start it with `docker run`, mounting the project and the Electron cache.
-- **Flatpak** needs `flatpak-builder` and the runtimes `org.freedesktop.Platform//24.08`, `org.freedesktop.Sdk//24.08` and `org.electronjs.Electron2.BaseApp//24.08`, for each architecture.
-- **The macOS DMG** can only be created on macOS, because it needs `hdiutil` and `sips`. The builds are neither signed nor notarized.
-- The checksums of all artifacts are written to `app/release/SHA256SUMS.txt`.
+- The release pipeline runs on every tag such as `0.3.0`. It checks that the tag matches the version in `project.nv`, builds Linux and Windows, publishes the GitHub release and then attaches the macOS build when it finishes, together with `latest.json` and `SHA256SUMS.txt`.
+- **The macOS builds** are neither signed nor notarized.
+- The checksums of all artifacts are published as `SHA256SUMS.txt`.
+- Betas are published by their own workflow, next to a rolling `dev` release.
 
 ## CurseForge
 
-CurseForge requires a developer key, and a key does not belong in a client. The `bridge/` service holds the key and forwards requests.
+CurseForge requires a developer key, and a key does not belong in a client. The standalone `volt-bridge` service holds the key and forwards requests, with a cache and gzip compression.
 
-1. Put the key in `bridge/.env`.
-2. Start the service with `npm start` inside the `bridge/` folder.
-3. The default address is `http://localhost:8787`. You can change it in the launcher's settings.
+1. Create a developer key at [console.curseforge.com](https://console.curseforge.com) (Settings → API Keys).
+2. In `volt-bridge/`, copy `.env.example` to `.env` and paste the key into `CURSEFORGE_API_KEY`.
+3. Start the service with `novusc run`, or build a binary with `novusc build` and start `./volt-bridge`.
+4. The default address is `http://localhost:8787`. You can change it in the launcher's settings.
+
+On start the bridge prints whether the key was loaded and whether CurseForge accepted it. `GET /health` reports the same.
+
+| Variable             | Default     | Purpose                                |
+| -------------------- | ----------- | -------------------------------------- |
+| `CURSEFORGE_API_KEY` | empty       | the CurseForge developer key           |
+| `HOST`               | `127.0.0.1` | interface to bind                      |
+| `PORT`               | `8787`      | listen port                            |
+| `CACHE_TTL_SECONDS`  | `300`       | lifetime of the in-memory cache        |
+| `REQUEST_TIMEOUT_MS` | `20000`     | timeout for requests to CurseForge     |
+| `ALLOWED_ORIGINS`    | `*`         | CORS origin, or a comma-separated list |
+| `WORKERS`            | `16`        | concurrent connection workers (1–128)  |
 
 Without the bridge, Modrinth, Technic and FTB remain fully usable, and CurseForge is shown as unavailable.
 
 ## Discord presence
 
 Rich Presence needs a Discord application ID, which you enter in the settings. Without one, the launcher reports the status "not configured".
-
-## About the old Java version
-
-The Java version (`volt-*` and `ui/`) has been replaced by this project. It is preserved in the Git history at commit `03a34ad`.

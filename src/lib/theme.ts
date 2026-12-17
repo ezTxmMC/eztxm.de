@@ -10,7 +10,14 @@ function current(): Theme {
   return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
+let fadeTimer: number | undefined
+
 function apply(theme: Theme) {
+  // Ease the colours over for a moment, so the switch isn't a hard flash.
+  const root = document.documentElement
+  root.classList.add('theme-fade')
+  window.clearTimeout(fadeTimer)
+  fadeTimer = window.setTimeout(() => root.classList.remove('theme-fade'), 450)
   document.documentElement.dataset.theme = theme
   document
     .querySelector('meta[name="theme-color"]')

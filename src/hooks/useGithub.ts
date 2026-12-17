@@ -1,5 +1,7 @@
 import { queryOptions, useQueries, useQuery, type UseQueryResult } from '@tanstack/react-query'
 
+import type { AppInfo } from '@/data/apps'
+import { TEAMS_ENABLED } from '@/data/site'
 import { useSiteConfig } from '@/hooks/useSiteConfig'
 import {
   ghFetch,
@@ -68,7 +70,7 @@ function combineRepos(results: UseQueryResult<Repo[], Error>[]): AllRepos {
 /** Your repos plus those of the browsable teams from the site config, newest push first. */
 export function useAllRepos(): AllRepos {
   const { orgs } = useSiteConfig()
-  const logins = orgs.filter((o) => o.browsable).map((o) => o.login)
+  const logins = TEAMS_ENABLED ? orgs.filter((o) => o.browsable).map((o) => o.login) : []
   return useQueries({
     queries: [userReposQuery, ...logins.map(orgReposQuery)],
     combine: combineRepos,
@@ -101,12 +103,14 @@ export function useOrgMembers(login: string) {
 }
 
 /**
- * An app's releases live on GitHub (CORS-enabled), so its page shows the build-time snapshot
- * immediately and swaps in the newest release when it arrives.
+ * A product's releases live on GitHub (CORS-enabled), so its page shows the build-time snapshot
+ * immediately and swaps in the newest release when it arrives. Without a repo the snapshot is
+ * all there is. The query key is shared, so the home page and the product page use one request
+ * and one cached answer (30 minutes fresh, kept on the device for a day).
  */
 export function useLatestRelease(
   snapshot: Release,
-  { product, repo, stable }: { product: string; repo: string; stable: boolean },
+  { product, repo, stable }: { product: string; repo: string | null; stable: boolean },
 ) {
   return useQuery({
     queryKey: ['gh', 'release', product],
@@ -115,7 +119,17 @@ export function useLatestRelease(
       const latest = stable ? pickLatestStable(list) : pickLatest(list)
       return latest ? normalizeGithubRelease(product, latest) : snapshot
     },
+    enabled: repo !== null,
     initialData: snapshot,
     initialDataUpdatedAt: 0,
+  })
+}
+
+/** The newest release of an app, from its configured GitHub repo. */
+export function useAppRelease(app: AppInfo) {
+  return useLatestRelease(app.release, {
+    product: app.id,
+    repo: app.github?.repo ?? null,
+    stable: app.github?.stable ?? true,
   })
 }

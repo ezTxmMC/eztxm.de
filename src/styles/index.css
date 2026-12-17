@@ -97,15 +97,44 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Base. The root is 18px, so every rem-based size in the site scales with it.
+   Base. The root is 16.2px (90% of the 18px design size), so every rem-based size in the site scales with it.
    ------------------------------------------------------------------------- */
 @layer base {
   html {
     background: var(--bg);
-    font-size: 112.5%;
+    font-size: 101.25%;
     scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    /* Custom scrollbar: thin, theme-aware, accent on hover. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: var(--line-strong);
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--accent);
+    }
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
   }
 
   body {
@@ -353,6 +382,86 @@
   animation: sticker-in 800ms cubic-bezier(0.2, 0.8, 0.2, 1.1) 380ms both;
 }
 
+/* ---------------------------------------------------------------------------
+   Motion. Everything below is switched off by the reduced-motion rule that follows.
+   ------------------------------------------------------------------------- */
+/* A page fades and settles in when you navigate to it. */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+.page-in {
+  animation: page-in 380ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Sections and cards fade up as they scroll into view (see ScrollReveal). */
+[data-reveal='out'] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+[data-reveal='in'] {
+  transition:
+    opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+/* Bars grow from the left, one after the other. */
+.grow-bar {
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1)
+    calc(var(--grow-i, 0) * 70ms + 120ms);
+}
+[data-grow='out'] .grow-bar {
+  transform: scaleX(0);
+}
+
+/* Cards that lift on hover. */
+.lift {
+  transition:
+    transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 260ms ease,
+    border-color 160ms ease;
+}
+.lift:hover,
+.lift:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.55);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Menus and results pop in. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem) scale(0.98);
+  }
+}
+.pop {
+  animation: pop 160ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  transform-origin: top center;
+}
+details[open] > .pop-content {
+  animation: pop 220ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* Switching the theme eases colours over instead of snapping. */
+html.theme-fade,
+html.theme-fade *,
+html.theme-fade *::before,
+html.theme-fade *::after {
+  transition:
+    background-color 350ms ease,
+    border-color 350ms ease,
+    color 350ms ease,
+    fill 350ms ease,
+    stroke 350ms ease !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -560,7 +669,7 @@ pre.code code {
    ------------------------------------------------------------------------- */
 .wordmark {
   margin: 0;
-  font-size: clamp(3.75rem, 14.5vw, 12.5rem);
+  font-size: clamp(3.25rem, 11.5vw, 9.5rem);
   font-weight: 800;
   line-height: 0.86;
   letter-spacing: -0.055em;
@@ -599,4 +708,28 @@ pre.code code {
   --app: #1f6feb;
   --app-2: #0a62c9;
   --on-app: #ffffff;
+}
+[data-app='novus'] {
+  --app: #a78bfa;
+  --app-2: #8b5cf6;
+  --on-app: #12081f;
+}
+:root[data-theme='light'] [data-app='novus'] {
+  --app: #6d3fe0;
+  --app-2: #8b5cf6;
+  --on-app: #ffffff;
+}
+
+/* The Novus landing page wraps code instead of scrolling it sideways. */
+[data-app='novus'] pre.code {
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* The search field has its own clear button, so hide the browser's. */
+.search-input::-webkit-search-cancel-button,
+.search-input::-webkit-search-decoration {
+  appearance: none;
+  display: none;
 }

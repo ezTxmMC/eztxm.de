@@ -1,167 +1,159 @@
 {
   "product": "volt-launcher",
-  "version": "0.2.1",
-  "date": "2026-10-13T02:11:11Z",
+  "version": "0.3.0",
+  "date": "2026-12-17T18:12:54Z",
   "prerelease": false,
-  "pageUrl": "https://github.com/ezTxmMC/volt-launcher/releases/tag/0.2.1",
-  "checksumsUrl": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/SHA256SUMS.txt",
+  "pageUrl": "https://github.com/ezTxmMC/volt-launcher/releases/tag/0.3.0",
+  "checksumsUrl": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/SHA256SUMS.txt",
   "files": [
     {
-      "name": "VoltLauncher-0.2.1-linux-x86_64.AppImage",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-x86_64.AppImage",
-      "size": 131274718,
+      "name": "voltlauncher-0.3.0-x86_64.AppImage",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-x86_64.AppImage",
+      "size": 3336696,
       "platform": "linux",
       "arch": "x64",
       "kind": "AppImage"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-amd64.deb",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-amd64.deb",
-      "size": 103575248,
+      "name": "voltlauncher_0.3.0_amd64.deb",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher_0.3.0_amd64.deb",
+      "size": 3142702,
       "platform": "linux",
       "arch": "x64",
       "kind": "deb"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-x86_64.rpm",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-x86_64.rpm",
-      "size": 92525725,
+      "name": "voltlauncher-0.3.0-1.x86_64.rpm",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-1.x86_64.rpm",
+      "size": 3143317,
       "platform": "linux",
       "arch": "x64",
       "kind": "rpm"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-x86_64.flatpak",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-x86_64.flatpak",
-      "size": 94383296,
-      "platform": "linux",
-      "arch": "x64",
-      "kind": "flatpak"
-    },
-    {
-      "name": "VoltLauncher-0.2.1-linux-x64.zip",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-x64.zip",
-      "size": 125188983,
+      "name": "voltlauncher-0.3.0-linux-x64.zip",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-linux-x64.zip",
+      "size": 3141524,
       "platform": "linux",
       "arch": "x64",
       "kind": "zip"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-x64.tar.gz",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-x64.tar.gz",
-      "size": 124904721,
-      "platform": "linux",
-      "arch": "x64",
-      "kind": "tarball"
-    },
-    {
-      "name": "VoltLauncher-0.2.1-linux-arm64.AppImage",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-arm64.AppImage",
-      "size": 132374102,
+      "name": "voltlauncher-0.3.0-aarch64.AppImage",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-aarch64.AppImage",
+      "size": 3037704,
       "platform": "linux",
       "arch": "arm64",
       "kind": "AppImage"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-arm64.deb",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-arm64.deb",
-      "size": 98566816,
+      "name": "voltlauncher_0.3.0_arm64.deb",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher_0.3.0_arm64.deb",
+      "size": 2837524,
       "platform": "linux",
       "arch": "arm64",
       "kind": "deb"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-aarch64.rpm",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-aarch64.rpm",
-      "size": 87669185,
+      "name": "voltlauncher-0.3.0-1.aarch64.rpm",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-1.aarch64.rpm",
+      "size": 2838130,
       "platform": "linux",
       "arch": "arm64",
       "kind": "rpm"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-aarch64.flatpak",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-aarch64.flatpak",
-      "size": 89494736,
-      "platform": "linux",
-      "arch": "arm64",
-      "kind": "flatpak"
-    },
-    {
-      "name": "VoltLauncher-0.2.1-linux-arm64.zip",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-arm64.zip",
-      "size": 125990419,
+      "name": "voltlauncher-0.3.0-linux-arm64.zip",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-linux-arm64.zip",
+      "size": 2836344,
       "platform": "linux",
       "arch": "arm64",
       "kind": "zip"
     },
     {
-      "name": "VoltLauncher-0.2.1-linux-arm64.tar.gz",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-linux-arm64.tar.gz",
-      "size": 125698154,
-      "platform": "linux",
-      "arch": "arm64",
-      "kind": "tarball"
-    },
-    {
-      "name": "VoltLauncher-0.2.1-win-x64.exe",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-win-x64.exe",
-      "size": 114529819,
+      "name": "voltlauncher-0.3.0-x64-setup.exe",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-x64-setup.exe",
+      "size": 2216488,
       "platform": "windows",
       "arch": "x64",
       "kind": "installer"
     },
     {
-      "name": "VoltLauncher-0.2.1-win-x64.msi",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-win-x64.msi",
-      "size": 128536576,
+      "name": "voltlauncher-0.3.0-x64.msi",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-x64.msi",
+      "size": 2944000,
       "platform": "windows",
       "arch": "x64",
       "kind": "msi"
     },
     {
-      "name": "VoltLauncher-0.2.1-win-x64.zip",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-win-x64.zip",
-      "size": 156724957,
+      "name": "voltlauncher-0.3.0-x64.msix",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-x64.msix",
+      "size": 2747337,
+      "platform": "windows",
+      "arch": "x64",
+      "kind": "msix"
+    },
+    {
+      "name": "voltlauncher-0.3.0-windows-x64.zip",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-windows-x64.zip",
+      "size": 1417249,
       "platform": "windows",
       "arch": "x64",
       "kind": "zip"
     },
     {
-      "name": "VoltLauncher-0.2.1-win-arm64.exe",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-win-arm64.exe",
-      "size": 108090557,
+      "name": "voltlauncher-0.3.0-arm64-setup.exe",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-arm64-setup.exe",
+      "size": 3958272,
       "platform": "windows",
       "arch": "arm64",
       "kind": "installer"
     },
     {
-      "name": "VoltLauncher-0.2.1-win-arm64.msi",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-win-arm64.msi",
-      "size": 123297792,
+      "name": "voltlauncher-0.3.0-arm64.msi",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-arm64.msi",
+      "size": 2566144,
       "platform": "windows",
       "arch": "arm64",
       "kind": "msi"
     },
     {
-      "name": "VoltLauncher-0.2.1-win-arm64.zip",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-win-arm64.zip",
-      "size": 154627210,
+      "name": "voltlauncher-0.3.0-arm64.msix",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-arm64.msix",
+      "size": 6267712,
+      "platform": "windows",
+      "arch": "arm64",
+      "kind": "msix"
+    },
+    {
+      "name": "voltlauncher-0.3.0-windows-arm64.zip",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-windows-arm64.zip",
+      "size": 2754204,
       "platform": "windows",
       "arch": "arm64",
       "kind": "zip"
     },
     {
-      "name": "VoltLauncher-0.2.1-mac-arm64.dmg",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-mac-arm64.dmg",
-      "size": 131697903,
+      "name": "voltlauncher-0.3.0-arm64.dmg",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-arm64.dmg",
+      "size": 2839346,
       "platform": "macos",
       "arch": "arm64",
       "kind": "dmg"
     },
     {
-      "name": "VoltLauncher-0.2.1-mac-arm64.zip",
-      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.2.1/VoltLauncher-0.2.1-mac-arm64.zip",
-      "size": 131544057,
+      "name": "voltlauncher-0.3.0-arm64.pkg",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-arm64.pkg",
+      "size": 2211816,
+      "platform": "macos",
+      "arch": "arm64",
+      "kind": "pkg"
+    },
+    {
+      "name": "voltlauncher-0.3.0-macos-arm64.zip",
+      "url": "https://github.com/ezTxmMC/volt-launcher/releases/download/0.3.0/voltlauncher-0.3.0-macos-arm64.zip",
+      "size": 2617594,
       "platform": "macos",
       "arch": "arm64",
       "kind": "zip"

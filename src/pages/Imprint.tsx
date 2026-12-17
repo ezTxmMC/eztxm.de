@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { RevealEmail } from '@/components/RevealEmail'
 import { Seo } from '@/components/Seo'
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -51,9 +52,11 @@ export function Component() {
         <Block title="Kontakt">
           <p>Erreichbar per E-Mail – ideal für geschäftliche oder rechtliche Anfragen.</p>
           <p>
-            <a className="link font-semibold" href="mailto:business@eztxm.de">
-              business@eztxm.de
-            </a>
+            <RevealEmail
+              kind="business"
+              label="E-Mail-Adresse anzeigen"
+              linkClassName="link font-semibold"
+            />
           </p>
         </Block>
 

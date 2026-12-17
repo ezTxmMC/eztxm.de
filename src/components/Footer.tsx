@@ -4,6 +4,7 @@ import { nav, profile } from '@/data/site'
 import { useSiteConfig } from '@/hooks/useSiteConfig'
 
 import { Icon } from './Icon'
+import { RevealEmail } from './RevealEmail'
 
 export function Footer() {
   const { profile: me, socials } = useSiteConfig()
@@ -15,13 +16,11 @@ export function Footer() {
           <p className="max-w-xs text-[0.95rem] text-muted">
             {me.role}, based in {me.location}.
           </p>
-          <a
-            className="link inline-flex items-center gap-2 text-[0.95rem]"
-            href={`mailto:${me.email}`}
-          >
-            <Icon name="mail" size={16} />
-            {me.email}
-          </a>
+          <RevealEmail
+            kind="contact"
+            buttonClassName="link inline-flex items-center gap-2 text-[0.95rem]"
+            linkClassName="link inline-flex items-center gap-2 text-[0.95rem]"
+          />
         </div>
 
         <nav aria-label="Pages">
@@ -40,8 +39,8 @@ export function Footer() {
         <nav aria-label="Elsewhere">
           <h2 className="mb-3 text-sm font-semibold text-fg">Elsewhere</h2>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-[0.95rem]">
-            {socials.map((s) => (
-              <li key={s.id}>
+            {socials.map((s, i) => (
+              <li key={`${s.href}-${i}`}>
                 <a
                   className="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
                   href={s.href}

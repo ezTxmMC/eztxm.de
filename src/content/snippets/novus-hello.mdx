@@ -1,0 +1,22 @@
+```nv
+package main
+
+import hardware
+import strings
+
+// Novus reads like a scripting language and compiles to native C.
+method main {
+    var cpu = hardware.cpu()
+    var targets = ["linux", "windows", "macos"]
+    for (t in targets) {
+        println "Building for ${strings.capitalize(t)} on ${cpu["cores"]} cores"
+    }
+}
+```
+
+```bash
+$ novusc run hello.nv
+Building for Linux on 16 cores
+Building for Windows on 16 cores
+Building for Macos on 16 cores
+```

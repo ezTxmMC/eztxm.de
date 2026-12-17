@@ -1,4 +1,4 @@
-// Snapshots the latest Lumen and Quorum releases into src/data/releases/*.json so the
+// Snapshots the latest Lumen, Quorum, Volt Launcher and Novus releases into src/data/releases/*.json so the
 // download pages render instantly and still work if GitHub or the CDN is unreachable.
 // Runs before every build (`prebuild`). A failed fetch keeps the committed snapshot.
 //
@@ -55,6 +55,18 @@ const jobs: [string, () => Promise<Release>][] = [
       const latest = pickLatest(list)
       if (!latest) throw new Error('no published release')
       return normalizeGithubRelease('quorum', latest)
+    },
+  ],
+  [
+    'novus',
+    async () => {
+      const list = await getJson<GitHubRelease[]>(
+        'https://api.github.com/repos/ezTxmMC/novus/releases?per_page=10',
+      )
+      // Novus is a pre-release language for now, so the newest release of any kind counts.
+      const latest = pickLatest(list)
+      if (!latest) throw new Error('no published release')
+      return normalizeGithubRelease('novus', latest)
     },
   ],
   [

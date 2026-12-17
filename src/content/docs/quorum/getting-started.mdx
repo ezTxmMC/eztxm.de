@@ -1,21 +1,24 @@
-**All models. One table.** Quorum is a desktop app for Claude Code, GPT Codex, Antigravity (Gemini), OpenCode, Ollama, llama.cpp and OpenAI-compatible APIs, with a multi-agent mode. The name is the idea: a quorum is the minimum number of votes a group needs to decide, and your models work together, check each other and hand back one shared result.
+**All models. One table.** Quorum is a native desktop workspace, written in Rust with GPUI, for AI chats, coding agents, workflows, a 3D Studio and Quorum Remote. The name is the idea: a quorum is the minimum number of votes a group needs to decide, and your models work together, check each other and hand back one shared result.
 
 <Callout type="warning" title="Pre-release">
-  Quorum is at 1.0.0 development builds. Expect rough edges, and file issues on GitHub when you find
-  them.
+  Quorum is at 1.0.0 and published in three channels: dev, beta and release. Expect rough edges, and
+  file issues on GitHub when you find them.
 </Callout>
 
 ## Install
 
-Download a build from the [Quorum page](/quorum#download). Today that means Linux (x64), as a `.deb` or an AppImage.
+Download a build from the [Quorum page](/quorum#download). Builds exist for Linux (x64), Windows (x64) and macOS (Apple Silicon).
 
 ```bash
+# Linux
 sudo apt install ./Quorum-*-linux-amd64.deb
 
 # or
 chmod +x Quorum-*-linux-x86_64.AppImage
 ./Quorum-*-linux-x86_64.AppImage
 ```
+
+On Windows, run the installer or extract the ZIP and start Quorum. On macOS, open the DMG and drag Quorum to Applications. The builds are not signed, so SmartScreen or Gatekeeper may ask for confirmation the first time (on macOS, right-click the app and choose **Open**).
 
 Each release publishes a `SHA256SUMS.txt`. Check your download against it:
 
@@ -32,22 +35,43 @@ Quorum runs the provider CLIs headlessly and uses **your existing logins**, so s
 | Claude Code               | the `claude` CLI                                          |
 | GPT Codex                 | the `codex` CLI                                           |
 | Antigravity (Gemini)      | the `agy` CLI                                             |
+| Kimi Code                 | the `@moonshot-ai/kimi-code` CLI                          |
 | OpenCode                  | the `opencode` CLI                                        |
-| Ollama, llama.cpp         | local models                                              |
-| Any OpenAI-compatible API | base URL, optional API key and model IDs, set in Settings |
+| ACP agents                | the Agent Client Protocol                                 |
+| Ollama, local GGUF models | local runtimes                                            |
+| Any compatible API        | base URL, optional API key and model IDs, set in Settings |
+
+On Linux, the sandboxed variants of the providers use `bubblewrap`.
+
+## Usage and limits
+
+Under **Settings → Usage**, and right in the chat composer, Quorum shows how much of your limits you have used. It works for GPT Codex, Claude Code, Antigravity and Kimi Code.
+
+## What is in the box
+
+| Part                    | Role                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| Desktop app             | GPUI app with Chat, 3D Studio, Remote, Workflows, Terminal, Usage and Settings |
+| Core and 3D engine      | SQLite profile store, chat job supervision and the 3D engine                   |
+| Chat host               | a durable supervisor per chat, with an event journal                           |
+| Updater (Linux)         | a standalone GUI updater                                                       |
+| Quorum Remote relay     | a WebSocket relay for remote desktop connections                               |
+| Quorum Remote (Android) | the phone client, written in Rust                                              |
+| Provider service        | a Node service that bridges CLI runners, PTYs, Git and the Remote host         |
+| Command line            | the headless runner and terminal UI                                            |
 
 ## Build from source
 
-Quorum is built with Electron, TypeScript, React, react-router and Tailwind CSS 4. Desktop chats run through a Rust host, so you also need a stable Rust and Cargo toolchain.
+Install **Node.js 24 or newer** and a stable **Rust** toolchain with Cargo. On Linux, GPUI also needs the Wayland and X11, Vulkan, XKB and fontconfig development libraries (`libwayland-dev`, `libxkbcommon-dev`, `libxkbcommon-x11-dev`, `libxcb1-dev`, `libvulkan-dev`, `libfontconfig1-dev`).
 
 ```bash
-npm install
-node node_modules/electron/install.js   # only if the Electron binary is missing
-npm run dev                             # development
-npm run build && npm run start          # build and run the production app
-npm run update:linux -- --build         # build, replace, install and launch the Linux AppImage
+npm ci
+npm run dev        # builds the provider service and chat worker, then starts the GPUI app
+npm run build      # typecheck, CLI, backend assets, updater and the release build
 ```
 
-Branding and icons are described in `branding/README.md`. Regenerate the icons with `npm run icons`. Packages for other systems come from `npm run dist:win` and `npm run dist:mac`.
+Run the checks with `npm run lint`, `npm run typecheck`, `npm test`, `npm run gpui:clippy` and `npm run gpui:test`. All Rust crates build with `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test --locked`.
+
+Branding and icons are described in `branding/README.md`. Regenerate the icons with `npm run icons`.
 
 Next: [use Quorum from the command line](/docs/quorum/cli).

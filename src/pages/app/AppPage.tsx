@@ -7,7 +7,7 @@ import type { AppInfo } from '@/data/apps'
 import { mdxComponents } from '@/components/mdxComponents'
 import { formatDate, formatSize } from '@/lib/format'
 import { detectPlatform, recommendedFile } from '@/lib/os'
-import { KIND_LABEL, PLATFORM_LABEL, type Release } from '@/lib/releases'
+import { CHANNEL_LABEL, KIND_LABEL, PLATFORM_LABEL, channelOf, type Release } from '@/lib/releases'
 
 import { DownloadSection } from './DownloadSection'
 
@@ -19,6 +19,7 @@ interface Props {
 export function AppPage({ app, release }: Props) {
   const detected = useMemo(() => detectPlatform(), [])
   const pick = recommendedFile(release, detected)
+  const channel = channelOf(release.version, release.prerelease)
   const Snippet = app.snippet.Content
   // A long word ("Launcher") can't wrap, so long names get a smaller title to stay clear of the mark.
   const longestWord = Math.max(...app.name.split(' ').map((w) => w.length))
@@ -45,8 +46,8 @@ export function AppPage({ app, release }: Props) {
             <span className="chip">
               Version {release.version.replace(/^v/, '')} · {formatDate(release.date)}
             </span>
-            {release.prerelease && (
-              <span className="chip !border-accent !text-fg">Pre-release</span>
+            {channel !== 'release' && (
+              <span className="chip !border-accent !text-fg">{CHANNEL_LABEL[channel]}</span>
             )}
           </div>
 

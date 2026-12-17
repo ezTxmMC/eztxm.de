@@ -1,8 +1,9 @@
 import { Icon } from '@/components/Icon'
+import { RevealEmail } from '@/components/RevealEmail'
 import { useSiteConfig } from '@/hooks/useSiteConfig'
 
 export function ContactSection() {
-  const { profile, socials } = useSiteConfig()
+  const { socials } = useSiteConfig()
   return (
     <section className="wrap" aria-labelledby="contact-title">
       <div className="border-t border-line pt-14">
@@ -16,14 +17,18 @@ export function ContactSection() {
           Projects, collaborations or a question about one of my apps: write me an email.
         </p>
         <p className="mt-6 text-2xl font-bold sm:text-3xl">
-          <a href={`mailto:${profile.email}`} className="group">
-            <span className="mark">{profile.email}</span>
-          </a>
+          <RevealEmail
+            kind="contact"
+            label="Show my email address"
+            buttonClassName="btn btn-primary"
+            linkClassName="group"
+            render={(email) => <span className="mark">{email}</span>}
+          />
         </p>
 
         <ul className="mt-10 flex flex-wrap gap-2" aria-label="Social profiles">
-          {socials.map((s) => (
-            <li key={s.id}>
+          {socials.map((s, i) => (
+            <li key={`${s.href}-${i}`}>
               <a
                 href={s.href}
                 target="_blank"

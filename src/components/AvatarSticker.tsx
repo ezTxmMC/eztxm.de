@@ -1,4 +1,4 @@
-/** The Minecraft avatar as a die-cut sticker. Pass sizing and rotation through className. */
+/** The avatar as a die-cut sticker. Pass sizing and rotation through className. */
 export function AvatarSticker({ className = '' }: { className?: string }) {
   return (
     <div

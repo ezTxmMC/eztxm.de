@@ -90,7 +90,7 @@ export function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="wrap pb-4 lg:hidden">
+        <nav id="mobile-nav" aria-label="Main" className="wrap pop pb-4 lg:hidden">
           <ul className="flex flex-col gap-1 border-t border-line pt-3">
             {nav.map((item) => (
               <li key={item.to}>

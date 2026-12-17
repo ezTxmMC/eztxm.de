@@ -36,7 +36,7 @@ export interface FeaturedConfig {
   title: string
   summary: string
   language: string
-  /** An in-site path such as "/docs/novus/getting-started". May be empty. */
+  /** An in-site path such as "/docs/novus/introduction". May be empty. */
   docs: string
   site: string
   archived: boolean
@@ -53,7 +53,6 @@ export interface ProfileConfig {
   role: string
   location: string
   training: string
-  email: string
 }
 
 export interface StackGroup {
@@ -161,8 +160,6 @@ class Collector {
   }
 }
 
-const EMAIL = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/
-
 export function parseSiteConfig(input: unknown): ParseResult {
   const c = new Collector()
   if (!isObj(input)) return { ok: false, errors: ['The config must be an object'] }
@@ -175,9 +172,7 @@ export function parseSiteConfig(input: unknown): ParseResult {
     role: c.text(p.role, { min: 1, max: 100, label: 'Profile role' }),
     location: c.text(p.location, { min: 1, max: 60, label: 'Location' }),
     training: c.text(p.training, { min: 1, max: 160, label: 'Current status' }),
-    email: c.text(p.email, { min: 1, max: 100, label: 'Email' }),
   }
-  if (profile.email && !EMAIL.test(profile.email)) c.errors.push('Email: not a valid address')
 
   const orgs = c.list(input.orgs, LIMITS.orgs, 'Teams').map((raw, i): OrgConfig => {
     const o = isObj(raw) ? raw : {}

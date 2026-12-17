@@ -1,0 +1,135 @@
+```
+novusc <file.nv> [args...]         run a script directly (shorthand for run)
+novusc -e '<code>' [args...]       evaluate an inline Novus snippet
+novusc run [file.nv] [args...]     compile (cached) and run it
+novusc build [file.nv] [options]   compile to a native executable
+novusc emit [file.nv] [-o out.c]   write the generated C
+novusc check [file.nv]             parse and analyze only
+novusc fmt [--check] [paths...]    format .nv files via novus-lsp
+novusc lint [paths...]             run Pureline & semantic lints via novus-lsp
+novusc test [dir | file.nv]        discover and run *_test.nv files
+novusc watch [file.nv] [args...]   re-run automatically on file changes
+novusc nvh <file.nvh>              the Novus code a .nvh component compiles to
+novusc init [module-path]          create project.nv + main.nv
+novusc deps [add|update]           inspect, add or re-fetch dependencies
+novusc update [module]             re-fetch all (or one) project.nv dependencies
+novusc upgrade [options] [tag]     self-update novusc and novus-lsp
+novusc cache [dir | clear]         inspect or clear the compiled run cache
+novusc version | help
+```
+
+Inside a directory with a `project.nv` the file argument is optional -
+`novusc run` uses the manifest's `main`, `novusc build` also its `output`
+name.
+
+## Commands
+
+### run, scripts and `-e`
+
+```bash
+novusc examples/01-basics/001-hello-world.nv
+novusc run app.nv --verbose input.txt     # arguments after the file go to the program
+novusc -e 'println 21 * 2'                # quick one-liner
+```
+
+`run` keeps compiled executables in the run cache (`$NOVUS_CACHE`) and precompiles the shared runtime once (`rt.o` + precompiled header), giving ~30 ms cold script compiles and ~1-4 ms warm restarts; the exit code is passed through. Set `NOVUS_TRACE=1` to inspect per-stage timings.
+
+### build
+
+```bash
+novusc build app.nv -o app
+novusc build app.nv --target aarch64-macos -o app-mac
+novusc build app.nv --cflags "-O3 -march=native"
+```
+
+### emit
+
+```bash
+novusc emit app.nv -o app.c    # one self-contained C file
+novusc emit app.nv             # to stdout
+novusc emit app.nv --no-runtime -o app.c   # #include "novus_rt.h" instead
+```
+
+### check
+
+Parses, resolves imports and runs the semantic checks without producing
+anything - the fastest way to validate a file.
+
+### nvh
+
+```bash
+novusc run Counter.nvh                     # web server for the component at /
+novusc run Counter.nvh --window            # launch directly in a native desktop window
+novusc build Counter.nvh --window -o app   # compile a standalone native GUI executable
+novusc nvh Counter.nvh                     # inspect the Novus class it compiles to
+```
+
+`run`, `build` and `check` take a `.nvh` [component](/docs/novus/nvh-components) as
+well. By default running a `.nvh` file serves it on `http://localhost:8080`
+(override with `$PORT`). Passing `--window` (or `--app`) compiles it into a
+[native desktop/mobile executable](/docs/novus/native-apps) backed by the OS
+webview (WebKitGTK, WebView2, WKWebView, or Android JNI). `nvh` prints the
+generated Novus source with matching line numbers.
+
+### init, deps and update
+
+```bash
+novusc init github.com/you/app
+novusc deps                       # fetch what project.nv requires
+novusc deps add github.com/you/lib v1.2.0
+novusc update                     # re-fetch all dependencies (skips local replace)
+novusc update github.com/you/lib  # re-fetch one dependency
+```
+
+### fmt, lint, test and watch
+
+```bash
+novusc fmt .                      # format .nv files in place (via novus-lsp)
+novusc fmt --check .              # exit 1 if formatting is needed
+novusc lint .                     # run Pureline & semantic diagnostics
+novusc test                       # run all *_test.nv / test_*.nv files
+novusc test -j 4 --filter json    # run matching tests in parallel
+novusc test --list                # list discovered test files and test*() methods
+novusc test --json                # machine-readable JSON test report
+novusc watch app.nv               # re-run whenever .nv / .nvh files change
+```
+
+`*_test.nv` files without a `method main` automatically run every zero-argument `method test*()` (plus optional `beforeAll`, `afterAll`, `beforeEach`, `afterEach` hooks) and are skipped during normal `novusc build` / `novusc run`.
+
+### upgrade
+
+```bash
+novusc upgrade --check            # check GitHub Releases for a newer version
+novusc upgrade                    # atomically replace novusc and novus-lsp
+novusc upgrade --from-source      # clone and bootstrap from git master
+```
+
+## Build options
+
+| Option | Meaning |
+|---|---|
+| `-o <path>` | output file (default: the source stem, or `output` from project.nv) |
+| `--cc <compiler>` | C compiler to use (default `$NOVUS_CC`, then `cc`) |
+| `--cflags <flags>` | extra flags for the C compiler (also `$NOVUS_CFLAGS`) |
+| `--target <triple>` | cross compile through `zig cc -target <triple>` (Linux, Windows, macOS, Android, iOS on `x86_64` & `arm64`) |
+| `--window` / `--app` | compile/run a `.nvh` entry as a standalone native desktop/mobile GUI window |
+| `--serve` | force HTTP server mode for a `.nvh` entry (overrides `mode "window"` in `project.nv`) |
+| `--title <text>` | native window title for `--window` mode |
+| `--width <px>` / `--height <px>` | initial native window dimensions (default `1024` x `720`) |
+| `--devtools` | enable WebView developer tools in `--window` mode |
+| `--fallback` | fall back to HTTP server + system browser if no native webview display is available |
+| `--keep-c` | keep the generated `.c` file next to the binary |
+| `--no-runtime` | `#include "novus_rt.h"` instead of embedding the runtime |
+
+<Callout type="tip">
+The C compiler matters more than one might expect: `gcc -O2` optimizes the
+generated tagged-integer code markedly better than clang (8 ms versus 25 ms on
+a ten million iteration loop, same C). `novusc` prefers `gcc` when it is
+installed; `NOVUS_CC` overrides that.
+</Callout>
+
+## Exit codes
+
+`novusc` returns 0 on success and 1 on a compile error. `novusc run` returns
+whatever the compiled program returned, so `return 3` from `main` gives exit
+code 3.

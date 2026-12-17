@@ -1,0 +1,41 @@
+{
+  "product": "novus",
+  "version": "v0.1.0-pre.alpha.11",
+  "date": "2026-12-17T14:27:11Z",
+  "prerelease": true,
+  "pageUrl": "https://github.com/ezTxmMC/novus/releases/tag/v0.1.0-pre.alpha.11",
+  "files": [
+    {
+      "name": "novus-lsp-x86_64-windows-gnu.exe",
+      "url": "https://github.com/ezTxmMC/novus/releases/download/v0.1.0-pre.alpha.11/novus-lsp-x86_64-windows-gnu.exe",
+      "size": 4374016,
+      "platform": "windows",
+      "arch": "x64",
+      "kind": "installer"
+    },
+    {
+      "name": "novusc-x86_64-windows-gnu.exe",
+      "url": "https://github.com/ezTxmMC/novus/releases/download/v0.1.0-pre.alpha.11/novusc-x86_64-windows-gnu.exe",
+      "size": 3272704,
+      "platform": "windows",
+      "arch": "x64",
+      "kind": "installer"
+    },
+    {
+      "name": "novus-lsp-aarch64-windows-gnu.exe",
+      "url": "https://github.com/ezTxmMC/novus/releases/download/v0.1.0-pre.alpha.11/novus-lsp-aarch64-windows-gnu.exe",
+      "size": 4170752,
+      "platform": "windows",
+      "arch": "arm64",
+      "kind": "installer"
+    },
+    {
+      "name": "novusc-aarch64-windows-gnu.exe",
+      "url": "https://github.com/ezTxmMC/novus/releases/download/v0.1.0-pre.alpha.11/novusc-aarch64-windows-gnu.exe",
+      "size": 3092480,
+      "platform": "windows",
+      "arch": "arm64",
+      "kind": "installer"
+    }
+  ]
+}

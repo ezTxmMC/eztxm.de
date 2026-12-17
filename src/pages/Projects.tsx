@@ -2,8 +2,11 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 
 import { ErrorState } from '@/components/ErrorState'
+import { Icon } from '@/components/Icon'
 import { RepoRow, RepoRowSkeleton } from '@/components/RepoParts'
+import { Select } from '@/components/Select'
 import { Seo } from '@/components/Seo'
+import { ToggleChip } from '@/components/ToggleChip'
 import { useAllRepos } from '@/hooks/useGithub'
 import type { Repo } from '@/lib/github'
 import { effectiveLanguage } from '@/lib/novus'
@@ -15,9 +18,6 @@ const SORTS: { value: Sort; label: string }[] = [
   { value: 'stars', label: 'Most stars' },
   { value: 'name', label: 'Name' },
 ]
-
-const control =
-  'min-h-11 rounded-lg border border-line-strong bg-surface px-3 text-[0.95rem] text-fg transition-colors hover:border-fg'
 
 function sortRepos(repos: Repo[], sort: Sort) {
   const out = [...repos]
@@ -94,81 +94,76 @@ export function Component() {
         </h1>
         <p className="lede">
           {repos.length > 0
-            ? `${repos.length} repositories across my account and the teams I build with, pulled live from GitHub.`
-            : 'Repositories across my account and the teams I build with, pulled live from GitHub.'}
+            ? `${repos.length} repositories, pulled live from GitHub.`
+            : 'My repositories, pulled live from GitHub.'}
         </p>
       </header>
 
       <form
         role="search"
         aria-label="Filter repositories"
-        className="mb-6 flex flex-wrap items-center gap-3"
+        className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-surface/60 p-3"
         onSubmit={(e) => e.preventDefault()}
       >
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => update('q', e.target.value)}
-          placeholder="Search projects"
-          aria-label="Search projects"
-          className={`${control} min-w-0 flex-1 basis-56 placeholder:text-muted`}
-        />
-        <select
+        <label className="relative min-w-0 flex-1 basis-60">
+          <span className="sr-only">Search projects</span>
+          <Icon
+            name="search"
+            size={17}
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+          />
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => update('q', e.target.value)}
+            placeholder="Search projects"
+            autoComplete="off"
+            spellCheck={false}
+            className="search-input min-h-11 w-full rounded-xl border border-line-strong bg-bg/60 pl-10 pr-10 text-[0.95rem] text-fg transition-colors placeholder:text-muted hover:border-fg focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+          />
+          {q && (
+            <button
+              type="button"
+              onClick={() => update('q', '')}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-md text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+            >
+              <Icon name="close" size={15} />
+            </button>
+          )}
+        </label>
+        <Select
+          label="Language"
           value={lang}
-          onChange={(e) => update('lang', e.target.value)}
-          aria-label="Language"
-          className={control}
-        >
-          <option value="">All languages</option>
-          {languages.map((l) => (
-            <option key={l} value={l}>
-              {l}
-            </option>
-          ))}
-        </select>
-        <select
-          value={owner}
-          onChange={(e) => update('owner', e.target.value)}
-          aria-label="Owner"
-          className={control}
-        >
-          <option value="">All owners</option>
-          {owners.map((o) => (
-            <option key={o} value={o}>
-              {o}
-            </option>
-          ))}
-        </select>
-        <select
+          onChange={(v) => update('lang', v)}
+          options={[
+            { value: '', label: 'All languages' },
+            ...languages.map((l) => ({ value: l, label: l })),
+          ]}
+        />
+        {owners.length > 1 && (
+          <Select
+            label="Owner"
+            value={owner}
+            onChange={(v) => update('owner', v)}
+            options={[
+              { value: '', label: 'All owners' },
+              ...owners.map((o) => ({ value: o, label: o })),
+            ]}
+          />
+        )}
+        <Select
+          label="Sort by"
           value={sort}
-          onChange={(e) => update('sort', e.target.value === 'pushed' ? '' : e.target.value)}
-          aria-label="Sort by"
-          className={control}
-        >
-          {SORTS.map((s) => (
-            <option key={s.value} value={s.value}>
-              {s.label}
-            </option>
-          ))}
-        </select>
-        <label className="inline-flex min-h-11 items-center gap-2 text-[0.95rem] text-muted">
-          <input
-            type="checkbox"
-            checked={showForks}
-            onChange={(e) => update('forks', e.target.checked ? '1' : '')}
-            className="size-4 accent-[var(--accent)]"
-          />
+          onChange={(v) => update('sort', v === 'pushed' ? '' : v)}
+          options={SORTS}
+        />
+        <ToggleChip pressed={showForks} onChange={(on) => update('forks', on ? '1' : '')}>
           Forks
-        </label>
-        <label className="inline-flex min-h-11 items-center gap-2 text-[0.95rem] text-muted">
-          <input
-            type="checkbox"
-            checked={showArchived}
-            onChange={(e) => update('archived', e.target.checked ? '1' : '')}
-            className="size-4 accent-[var(--accent)]"
-          />
+        </ToggleChip>
+        <ToggleChip pressed={showArchived} onChange={(on) => update('archived', on ? '1' : '')}>
           Archived
-        </label>
+        </ToggleChip>
       </form>
 
       <p className="mb-2 text-sm text-muted" role="status" aria-live="polite">

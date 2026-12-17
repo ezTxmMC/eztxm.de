@@ -138,8 +138,8 @@ export function Component() {
             Languages in my repositories
           </h2>
           <p className="lede mb-8 !text-[1.05rem]">
-            Counted live across my own repos and my teams’ (forks left out). GitHub doesn’t know
-            Novus, so a repo written mostly in Novus is counted as Novus.
+            Counted live across my own repos (forks left out). GitHub doesn’t know Novus, so a repo
+            written mostly in Novus is counted as Novus.
           </p>
           <LanguageMix />
           <p className="mt-8 max-w-2xl text-muted">

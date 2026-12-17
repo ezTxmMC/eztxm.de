@@ -38,3 +38,6 @@ coverage
 .env
 .env.local
 /data
+
+# Encrypted contact puzzles, made from .env by scripts/sync-contact.ts
+/src/data/contact.json

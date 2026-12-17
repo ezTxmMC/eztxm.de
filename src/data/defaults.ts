@@ -16,7 +16,6 @@ export const defaultSiteConfig: SiteConfig = {
     role: profile.role,
     location: profile.location,
     training: profile.training,
-    email: profile.email,
   },
   orgs: orgs.map((o) => ({ ...o })),
   featured: featured.map((f) => ({ docs: '', site: '', archived: false, ...f })),
